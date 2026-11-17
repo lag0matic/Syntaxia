@@ -3,11 +3,11 @@
   "title": "Lists and sequences",
   "badge": "Queue Keeper",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "missions": [
     {
       "id": "py-lists-01-first",
-      "version": 1,
+      "version": 2,
       "title": "Inspect the first item",
       "xp": 10,
       "prerequisites": [
@@ -23,6 +23,10 @@
           "heading": "The idea",
           "text": "A list stores an ordered collection. Square brackets create one; `len` counts its elements. Index 0 selects the first element. A missing index raises `IndexError`, so an empty-list contract needs attention before indexing.",
           "code": "tools = [\"lantern\", \"rope\", \"chalk\"]\nprint(len(tools))  # 3\nprint(tools[1])    # rope"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The list literal records labels in a specific order. Index 1 retrieves the second label because indexing begins at zero. The count of entries is not itself a valid index for the last one."
         }
       ],
       "brief": "Return the first gear label in `items`, or `None` when the list is empty.",
@@ -30,9 +34,9 @@
         "`items` is a list of text values. Return an element, not a one-element list. Leave the supplied list unchanged.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def first_or_none(items):\n    pass\n\nprint(first_or_none(['Radio', 'Printer']))\n",
+      "starter": "def first_or_none(items):\n    pass\n\nprint(first_or_none(['Lantern', 'Winch']))\n",
       "input": "",
-      "example": "first_or_none(['Radio', 'Printer']) -> 'Radio'\nfirst_or_none([]) -> None",
+      "example": "first_or_none(['Lantern', 'Winch']) -> 'Lantern'\nfirst_or_none([]) -> None",
       "hints": [
         "What index describes the first element?",
         "Check whether that index exists before reading it.",
@@ -43,11 +47,11 @@
           "function": "first_or_none",
           "args": [
             [
-              "Radio",
-              "Printer"
+              "Lantern",
+              "Winch"
             ]
           ],
-          "expected": "Radio",
+          "expected": "Lantern",
           "public": true,
           "label": "first_or_none example 1",
           "call_stdout": "",
@@ -82,7 +86,7 @@
         }
       ],
       "reference": {
-        "code": "def first_or_none(items):\n    if len(items) == 0:\n        return None\n    return items[0]\n\nprint(first_or_none(['Radio', 'Printer']))\n",
+        "code": "def first_or_none(items):\n    if len(items) == 0:\n        return None\n    return items[0]\n\nprint(first_or_none(['Lantern', 'Winch']))\n",
         "notes": [
           "The guard makes the empty contract explicit.",
           "Returning a value does not require removing it from the collection."
@@ -107,7 +111,11 @@
         {
           "heading": "The idea",
           "text": "Negative indexes count backward from the end: `-1` is the last element, `-2` the one before it. They still require an element to exist. Empty lists have no valid positive or negative indexes.",
-          "code": "values = [4, 8, 12]\nprint(values[-1])  # 12\nprint(values[-2])  # 8"
+          "code": "readings = [4, 8, 12]\nprint(readings[-2])  # 8\n# -1 is the last position, so -2 is one place further back."
+        },
+        {
+          "heading": "Read the example",
+          "text": "The example uses a negative index to look backward from the end. Adding another reading changes which value is last without requiring you to calculate its numeric position. An empty list still needs a separate decision before indexing."
         }
       ],
       "brief": "Return the most recent travel time in `items`, or `None` when the list is empty.",
@@ -208,7 +216,11 @@
         {
           "heading": "The idea",
           "text": "A slice selects a range of elements: `items[start:stop]` includes `start` and excludes `stop`. Omitting `start` uses the beginning. Slicing beyond the end is safe and returns the elements that exist. A slice creates a new outer list.",
-          "code": "letters = [\"A\", \"B\", \"C\", \"D\"]\nprint(letters[1:3])  # ['B', 'C']\nprint(letters[:2])   # ['A', 'B']"
+          "code": "route = [\"Gate\", \"Hall\", \"Vault\", \"Well\"]\nprint(route[1:3])  # ['Hall', 'Vault']\nprint(route)      # ['Gate', 'Hall', 'Vault', 'Well']"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The example takes a middle section using an inclusive start and an excluded stop. The original route remains intact. Your preview starts at the beginning, and should still be safe if fewer stops exist than requested."
         }
       ],
       "brief": "Return a new preview containing up to `count` jobs from the start of the expedition queue `jobs`.",
@@ -323,6 +335,10 @@
           "heading": "The idea",
           "text": "`append` adds one element to the end of a list in place. The method returns `None`; it does not return the changed list. The caller sees the mutation because its name refers to the same list object.",
           "code": "tasks = [\"Gate\"]\nresult = tasks.append(\"Vault\")\nprint(tasks)   # ['Gate', 'Vault']\nprint(result)  # None"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Appending changes the original list. The value returned by `append` is `None`, so assigning it over the list's name would lose the useful list reference. Your helper must also honor the assignment's return contract."
         }
       ],
       "brief": "Add job to the end of the supplied queue, changing that same list.",
@@ -427,6 +443,10 @@
           "heading": "The idea",
           "text": "`pop` removes and returns an element. With no index, it uses the last element. Popping an empty list raises `IndexError`, so decide the empty behavior before calling it.",
           "code": "scores = [10, 20]\nremoved = scores.pop()\nprint(removed)  # 20\nprint(scores)   # [10]"
+        },
+        {
+          "heading": "Read the example",
+          "text": "In the small example a known nonempty list loses its final entry and the call returns that entry. Printing the list afterward reveals the change. Your helper must additionally decide what to do when there is no entry to remove."
         }
       ],
       "brief": "Remove and return the last job from `queue`, or return `None` when there is no job.",
@@ -518,7 +538,11 @@
         {
           "heading": "The idea",
           "text": "A `for` loop can iterate list values directly, without `range` or indexing. Build a separate output collection when selecting elements. Changing the input while iterating it can skip or duplicate work.",
-          "code": "labels = [\"A\", \"B\"]\nfor label in labels:\n    print(label)"
+          "code": "labels = [\"Gate\", \"Vault\"]\nfor label in labels:\n    print(label)\n# Gate\n# Vault\n\nchosen = []\nchosen.append(\"Well\")\nprint(chosen)  # ['Well']"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Iterating a list gives its elements directly. Separately, `append` can add one chosen element to another list. The example shows those actions without joining them into a filter. You must decide which readings qualify and when to add them."
         }
       ],
       "brief": "Return a new list containing only the positive durations from `lengths`.",
@@ -618,7 +642,7 @@
     },
     {
       "id": "py-lists-07-enumerate",
-      "version": 1,
+      "version": 2,
       "title": "Number the labels",
       "xp": 10,
       "prerequisites": [
@@ -633,7 +657,11 @@
         {
           "heading": "The idea",
           "text": "`enumerate` supplies a position and a value together. A `for` loop can bind both names, separated by a comma. The default position starts at zero; `start=1` is useful for human labels. F-strings convert inserted values to text for display.",
-          "code": "for position, word in enumerate([\"Lantern\", \"Rope\"], start=1):\n    print(f\"{position}: {word}\")"
+          "code": "for position, tool in enumerate([\"Lantern\", \"Rope\"]):\n    print(position, tool)\n# 0 Lantern\n# 1 Rope"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Each visit produces a position and the corresponding value together. The position is a number and the value is the original list element. The example starts at zero. Your printed manifest uses the assignment's numbering rule."
         }
       ],
       "brief": "Return numbered gear labels starting at 1 for the supplied names.",
@@ -641,9 +669,9 @@
         "`names` is a list of strings. Return a new list of strings in the form `\"N: NAME\"`, preserving order and name text exactly. Empty input returns an empty list. Do not modify `names`.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def numbered_labels(names):\n    pass\n\nprint(numbered_labels(['Radio', 'Printer']))\n",
+      "starter": "def numbered_labels(names):\n    pass\n\nprint(numbered_labels(['Lantern', 'Winch']))\n",
       "input": "",
-      "example": "numbered_labels(['Radio', 'Printer']) -> ['1: Radio', '2: Printer']\nnumbered_labels([]) -> []",
+      "example": "numbered_labels(['Lantern', 'Winch']) -> ['1: Lantern', '2: Winch']\nnumbered_labels([]) -> []",
       "hints": [
         "You need each value and its human-facing number.",
         "`enumerate` can supply both, including the starting number.",
@@ -654,13 +682,13 @@
           "function": "numbered_labels",
           "args": [
             [
-              "Radio",
-              "Printer"
+              "Lantern",
+              "Winch"
             ]
           ],
           "expected": [
-            "1: Radio",
-            "2: Printer"
+            "1: Lantern",
+            "2: Winch"
           ],
           "public": true,
           "label": "numbered_labels example 1",
@@ -720,7 +748,7 @@
         }
       ],
       "reference": {
-        "code": "def numbered_labels(names):\n    labels = []\n    for number, name in enumerate(names, start=1):\n        labels.append(f\"{number}: {name}\")\n    return labels\n\nprint(numbered_labels(['Radio', 'Printer']))\n",
+        "code": "def numbered_labels(names):\n    labels = []\n    for number, name in enumerate(names, start=1):\n        labels.append(f\"{number}: {name}\")\n    return labels\n\nprint(numbered_labels(['Lantern', 'Winch']))\n",
         "notes": [
           "enumerate avoids manually maintaining a parallel counter.",
           "An index-based loop can work but adds indexing when the value is already available."
@@ -730,7 +758,7 @@
     },
     {
       "id": "py-lists-08-membership",
-      "version": 1,
+      "version": 2,
       "title": "Check for a complete label",
       "xp": 10,
       "prerequisites": [
@@ -746,6 +774,10 @@
           "heading": "The idea",
           "text": "For a list, `in` checks whether an equal element exists. It does not treat each element as a string to search inside. This differs from substring membership in one string.",
           "code": "print(\"ant\" in \"lantern\")       # True\nprint(\"ant\" in [\"lantern\"])     # False\nprint(\"lantern\" in [\"lantern\"])  # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The fragment occurs inside the text lantern, but it is not an element of a list containing just that whole word. Read the container type before interpreting what in means. Case and spaces are also part of equality unless you explicitly normalize them."
         }
       ],
       "brief": "Return whether the requested crate label `target` exactly matches an element of `names`.",
@@ -753,9 +785,9 @@
         "`names` is a list of strings and `target` is a string. Matching is case-sensitive; partial words do not count. Leave names unchanged and return a Boolean.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def contains_label(names, target):\n    pass\n\nprint(contains_label(['Radio', 'Printer'], 'Radio'))\n",
+      "starter": "def contains_label(names, target):\n    pass\n\nprint(contains_label(['Lantern', 'Winch'], 'Lantern'))\n",
       "input": "",
-      "example": "contains_label(['Radio', 'Printer'], 'Radio') -> True\ncontains_label(['Radio'], 'Rad') -> False",
+      "example": "contains_label(['Lantern', 'Winch'], 'Lantern') -> True\ncontains_label(['Lantern'], 'Lan') -> False",
       "hints": [
         "Decide whether the contract needs a substring or a complete element.",
         "List membership already compares complete values.",
@@ -766,10 +798,10 @@
           "function": "contains_label",
           "args": [
             [
-              "Radio",
-              "Printer"
+              "Lantern",
+              "Winch"
             ],
-            "Radio"
+            "Lantern"
           ],
           "expected": true,
           "public": true,
@@ -782,7 +814,7 @@
           "function": "contains_label",
           "args": [
             [
-              "Radio"
+              "Lantern"
             ],
             "Rad"
           ],
@@ -797,9 +829,9 @@
           "function": "contains_label",
           "args": [
             [
-              "Radio"
+              "Lantern"
             ],
-            "radio"
+            "lantern"
           ],
           "expected": false,
           "public": false,
@@ -838,7 +870,7 @@
         }
       ],
       "reference": {
-        "code": "def contains_label(names, target):\n    return target in names\n\nprint(contains_label(['Radio', 'Printer'], 'Radio'))\n",
+        "code": "def contains_label(names, target):\n    return target in names\n\nprint(contains_label(['Lantern', 'Winch'], 'Lantern'))\n",
         "notes": [
           "The operation matches exact element equality.",
           "A loop with equality checks is also valid and useful when the matching rule is more complex."
@@ -864,6 +896,10 @@
           "heading": "The idea",
           "text": "`sorted(values)` returns a new sorted list. `values.sort()` changes that list in place and returns `None`. Both use ascending order by default. Choose based on whether callers need the original order preserved.",
           "code": "values = [4, 1, 3]\nordered = sorted(values)\nprint(values)   # [4, 1, 3]\nprint(ordered)  # [1, 3, 4]"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The ranked list and the source list can have different orders. The source still describes the journey in the order recorded. Sorting in place would overwrite that order, even if the sorted values themselves looked right."
         }
       ],
       "brief": "Return durations in ascending numeric order while preserving the original list.",
@@ -983,7 +1019,11 @@
         {
           "heading": "The idea",
           "text": "`other = items` creates another name for the same list. `items.copy()` creates a separate outer list. With a flat list of strings, this lets a preview add an item without changing the real queue.",
-          "code": "original = [\"Gate\"]\ncopy = original.copy()\ncopy.append(\"Vault\")\nprint(original)  # ['Gate']\nprint(copy)      # ['Gate', 'Vault']"
+          "code": "route = [\"Gate\", \"Hall\"]\npreview = route.copy()\npreview[1] = \"Vault\"\nprint(route)    # ['Gate', 'Hall']\nprint(preview)  # ['Gate', 'Vault']"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The example copies a flat list and then changes one element of the copy. Printing both shows that the original outer list kept its value. Your preview instead adds a new element and must keep the same separation."
         }
       ],
       "brief": "Return a preview list containing the existing queue followed by `job`, without changing queue.",
@@ -1081,7 +1121,11 @@
         {
           "heading": "The idea",
           "text": "A list comprehension creates a new list from an expression applied to each value. Read `[expression for item in items]` as transform each item. Start with the equivalent loop if that makes the data flow easier to follow.",
-          "code": "values = [1, 2, 3]\nsquares = [value * value for value in values]\nprint(squares)  # [1, 4, 9]"
+          "code": "distances = [1, 2, 3]\nsquares = [distance * distance for distance in distances]\nprint(squares)  # [1, 4, 9]"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The expression before for determines the value produced for each input element. The expression after in supplies the collection to visit. Each squared value in the example still occupies the position of its original input."
         }
       ],
       "brief": "Return a new list with every supplied reading doubled.",
@@ -1179,6 +1223,10 @@
           "heading": "The idea",
           "text": "Combine a collection rule with a small report. Decide which values represent real jobs before counting and totaling them. Keep the original collection available for the caller.",
           "code": "labels = [\"A\", \"\", \"B\"]\nfor label in labels:\n    if label != \"\":\n        print(label)"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A report can require several facts about the same selected readings. Work out which readings are valid first, then use the visible contract to decide what each output field represents. The example demonstrates selection without implementing your report."
         }
       ],
       "brief": "Report the usable survey jobs in the expedition queue and whether they fit the available time.",

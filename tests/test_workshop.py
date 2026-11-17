@@ -114,8 +114,8 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual(status, 200)
         status, restored = self.request('/api/restore', {'mission': mid, 'code': reset['code'], 'revision': 2})
         self.assertEqual(restored['code'], 'my draft')
-        source = "tool_name = 'Session tracker'\nprint(f'Building: {tool_name}')"
-        submission = {'mission': mid, 'code': source, 'revision': 3, 'passed': 1, 'version': 1, 'digest': hashlib.sha256(source.encode()).hexdigest()}
+        source = "tool_name = 'Expedition planner'\nprint(f'Building: {tool_name}')"
+        submission = {'mission': mid, 'code': source, 'revision': 3, 'passed': 1, 'version': next(m['version'] for m in self.server.course['missions'] if m['id'] == mid), 'digest': hashlib.sha256(source.encode()).hexdigest()}
         self.assertEqual(self.request('/api/submit', {**submission, 'digest': 'incorrect'})[0], 400)
         status, first = self.request('/api/submit', submission)
         self.assertEqual(status, 200)

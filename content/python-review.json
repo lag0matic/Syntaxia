@@ -2,12 +2,12 @@
   "id": "python-foundations",
   "title": "Console foundations",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "badge": "Console builder",
   "missions": [
     {
       "id": "py-01-message",
-      "version": 1,
+      "version": 2,
       "title": "A message with a purpose",
       "xp": 10,
       "prerequisites": [],
@@ -20,7 +20,11 @@
         {
           "heading": "Give a value a name",
           "text": "A variable is a name attached to a value. Assignment uses one equals sign. Python figures out the value's type, so you do not need a declaration such as STRING or INTEGER first.",
-          "code": "project = \"Archive map\"\nprint(project)"
+          "code": "scroll_title = \"East gallery\"\nprint(scroll_title)  # East gallery\nprint(f\"Reading: {scroll_title}\")  # Reading: East gallery"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The first statement attaches the text to a name. The next statement looks up that name and displays its value. In the second example, the expression inside braces is evaluated before the surrounding message is printed. The console shows the value of the variable, rather than its spelling."
         },
         {
           "heading": "Put values into a message",
@@ -34,10 +38,10 @@
       ],
       "brief": "Print the startup message that identifies the expedition console tool.",
       "requirements": [
-        "Create a variable named `tool_name` with the text Session tracker.",
-        "Print exactly `Building: Session tracker` on one line. Do not print quotation marks."
+        "Create a variable named `tool_name` with the text Expedition planner.",
+        "Print exactly `Building: Expedition planner` on one line. Do not print quotation marks."
       ],
-      "example": "Building: Session tracker",
+      "example": "Building: Expedition planner",
       "starter": "# Give your tool a name, then print its introduction.\n",
       "input": "",
       "hints": [
@@ -50,15 +54,15 @@
           "label": "The tool has a name and an introduction",
           "public": true,
           "stdin": [],
-          "stdout": "Building: Session tracker\n",
+          "stdout": "Building: Expedition planner\n",
           "variables": {
-            "tool_name": "Session tracker"
+            "tool_name": "Expedition planner"
           },
           "hint": "Check the variable name, its exact text, and the printed introduction."
         }
       ],
       "reference": {
-        "code": "tool_name = 'Session tracker'\nprint(f'Building: {tool_name}')\n",
+        "code": "tool_name = 'Expedition planner'\nprint(f'Building: {tool_name}')\n",
         "notes": [
           "`tool_name` gives the value a meaningful name. The f-string places that value directly into the message, so the name is not duplicated in the output statement.",
           "String concatenation or print with separate arguments can also work here. The f-string makes the intended output easy to read; this is a readability choice, not a claim about speed."
@@ -82,7 +86,11 @@
         {
           "heading": "Numbers are different from text",
           "text": "The integer 12 can be used in arithmetic. The string `\"12\"` is text. Put quotes around words, but leave them off numbers you intend to calculate with.",
-          "code": "minutes_per_task = 12\ntasks = 4\ntotal_minutes = minutes_per_task * tasks\nprint(total_minutes)"
+          "code": "arrows = 4\narrows = arrows + 3\nprint(arrows)  # 7\narrows = arrows - 2\nprint(arrows)  # 5"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Try the smaller supply calculation above. Python calculates the expression on the right first, then stores its result on the left. The last line reads that stored number. A later change to an input does not travel backward and recalculate an earlier assignment."
         },
         {
           "heading": "Follow the values",
@@ -131,7 +139,7 @@
     },
     {
       "id": "py-03-input",
-      "version": 1,
+      "version": 2,
       "title": "Make it personal",
       "xp": 10,
       "prerequisites": [
@@ -147,6 +155,10 @@
           "heading": "Ask for a value",
           "text": "`input()` reads one answer and returns a string. In this classroom, type answers into Program input before pressing Run, one answer on each line. Use `input()` without a prompt for these exercises so the output is easy to check.",
           "code": "project_name = input()\nprint(f\"Project: {project_name}\")"
+        },
+        {
+          "heading": "Read the example",
+          "text": "An answer from the input panel begins as text, even when you type digits. In the conversion example, the addition works on an integer because conversion happened first. In the cleanup example, the original string and the stripped string are two values, so the result needs to be used or saved."
         },
         {
           "heading": "Convert before calculating",
@@ -166,9 +178,9 @@
         "Print NAME: TOTAL minutes, where TOTAL is twice the entered session length.",
         "Do not hard-code the sample name or duration. Use `input()` without prompt text."
       ],
-      "example": "Input:\n  David  \n20\n\nOutput:\nDavid: 40 minutes",
+      "example": "Input:\n  Rowan  \n20\n\nOutput:\nRowan: 40 minutes",
       "starter": "# Read a name and a session length.\n# Calculate the time for two sessions, then print the summary.\n",
-      "input": "  David  \n20",
+      "input": "  Rowan  \n20",
       "hints": [
         "You need two calls to `input()`. Each consumes the next line from Program input.",
         "The name needs `.strip()`; the duration needs `int()`. Those are different kinds of conversion.",
@@ -179,20 +191,20 @@
           "label": "Clean up the name and double 20 minutes",
           "public": true,
           "stdin": [
-            "  David  ",
+            "  Rowan  ",
             "20"
           ],
-          "stdout": "David: 40 minutes\n",
+          "stdout": "Rowan: 40 minutes\n",
           "hint": "Remove surrounding spaces from the name and convert the minutes before multiplying."
         },
         {
           "label": "A different name and duration",
           "public": false,
           "stdin": [
-            "Morgan",
+            "Mira",
             "35"
           ],
-          "stdout": "Morgan: 70 minutes\n",
+          "stdout": "Mira: 70 minutes\n",
           "hint": "Use the supplied input rather than fixed sample values."
         }
       ],
@@ -206,7 +218,7 @@
     },
     {
       "id": "py-04-conditions",
-      "version": 1,
+      "version": 2,
       "title": "Choose the right response",
       "xp": 10,
       "prerequisites": [
@@ -224,6 +236,10 @@
           "code": "charge = 18\nif charge < 10:\n    print(\"Replace lantern\")\nelif charge < 25:\n    print(\"Short route\")\nelse:\n    print(\"Long route\")"
         },
         {
+          "heading": "Read the example",
+          "text": "With the example charge of 18, the first comparison is false and the next is true. Python prints the short-route message and skips the remaining branch. The line after the whole conditional runs regardless of which branch was chosen. Test a boundary value to see exactly when the chosen branch changes."
+        },
+        {
           "heading": "Indentation is structure",
           "text": "The colon starts a block. Indent its statements by four spaces. Python uses that indentation where BASIC or Pascal might use explicit block-ending words. Lines at the original indentation are outside the block."
         },
@@ -236,11 +252,11 @@
       "requirements": [
         "Read one whole-number duration with `input()` and convert it to an integer.",
         "For zero or a negative number, print Enter a positive duration.",
-        "For 1 through 24, print Short session.",
-        "For 25 or more, print Focus session.",
+        "For 1 through 24, print Short survey.",
+        "For 25 or more, print Full survey.",
         "Print exactly one of these messages, with the final period."
       ],
-      "example": "Input: 25\nOutput: Focus session.",
+      "example": "Input: 25\nOutput: Full survey.",
       "starter": "# Read the session length, then choose one response.\n",
       "input": "25",
       "hints": [
@@ -264,7 +280,7 @@
           "stdin": [
             "25"
           ],
-          "stdout": "Focus session.\n",
+          "stdout": "Full survey.\n",
           "hint": "The focus-session boundary includes 25."
         },
         {
@@ -273,7 +289,7 @@
           "stdin": [
             "24"
           ],
-          "stdout": "Short session.\n",
+          "stdout": "Short survey.\n",
           "hint": "Check the value immediately below the boundary."
         },
         {
@@ -291,12 +307,12 @@
           "stdin": [
             "1"
           ],
-          "stdout": "Short session.\n",
+          "stdout": "Short survey.\n",
           "hint": "The short-session interval begins at 1."
         }
       ],
       "reference": {
-        "code": "minutes = int(input())\nif minutes <= 0:\n    print('Enter a positive duration.')\nelif minutes < 25:\n    print('Short session.')\nelse:\n    print('Focus session.')\n",
+        "code": "minutes = int(input())\nif minutes <= 0:\n    print('Enter a positive duration.')\nelif minutes < 25:\n    print('Short survey.')\nelse:\n    print('Full survey.')\n",
         "notes": [
           "Reject nonpositive durations first. Once that branch is excluded, `minutes < 25` covers the entire short-session interval without a second lower-bound check.",
           "Using `if/elif/else` guarantees that exactly one response is printed. Separate if statements would require more care to avoid overlapping responses."
@@ -305,7 +321,7 @@
     },
     {
       "id": "py-05-loops",
-      "version": 1,
+      "version": 2,
       "title": "Repeat without repeating yourself",
       "xp": 10,
       "prerequisites": [
@@ -320,7 +336,11 @@
         {
           "heading": "Let the loop do the repetition",
           "text": "A `for` loop visits each value in a sequence. `range(start, stop)` supplies integers starting at `start` and stopping before `stop`. That excluded end is a common source of off-by-one mistakes.",
-          "code": "for step in range(1, 4):\n    print(f\"Step {step}\")\nprint(\"Ready.\")"
+          "code": "for marker in range(2, 5):\n    print(f\"Marker {marker}\")\nprint(\"Path checked\")\n# Marker 2\n# Marker 3\n# Marker 4\n# Path checked"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Read each indented line as something done for every value supplied by the range. The unindented message happens once after those values are exhausted. A range can supply no values at all. In that case Python skips the body but still reaches the following statement."
         },
         {
           "heading": "Inside or outside?",
@@ -334,11 +354,11 @@
       "brief": "Print a numbered expedition checklist for the requested number of survey sessions.",
       "requirements": [
         "Read a nonnegative integer session count. You do not need to handle negative numbers here.",
-        "Print Session 1, Session 2, and so on, through the entered count, one per line.",
+        "Print Survey 1, Survey 2, and so on, through the entered count, one per line.",
         "After the checklist, print Ready. exactly once. With zero sessions, print only Ready.",
         "Use a loop so the program works for any nonnegative count."
       ],
-      "example": "Input: 3\nOutput:\nSession 1\nSession 2\nSession 3\nReady.",
+      "example": "Input: 3\nOutput:\nSurvey 1\nSurvey 2\nSurvey 3\nReady.",
       "starter": "# Read how many sessions to list.\n# Print the numbered checklist, then the closing message.\n",
       "input": "3",
       "hints": [
@@ -353,7 +373,7 @@
           "stdin": [
             "3"
           ],
-          "stdout": "Session 1\nSession 2\nSession 3\nReady.\n",
+          "stdout": "Survey 1\nSurvey 2\nSurvey 3\nReady.\n",
           "hint": "Check both ends of the range and the indentation of Ready."
         },
         {
@@ -371,7 +391,7 @@
           "stdin": [
             "1"
           ],
-          "stdout": "Session 1\nReady.\n",
+          "stdout": "Survey 1\nReady.\n",
           "hint": "Remember that the stop value of range is excluded."
         },
         {
@@ -380,12 +400,12 @@
           "stdin": [
             "5"
           ],
-          "stdout": "Session 1\nSession 2\nSession 3\nSession 4\nSession 5\nReady.\n",
+          "stdout": "Survey 1\nSurvey 2\nSurvey 3\nSurvey 4\nSurvey 5\nReady.\n",
           "hint": "Generate the checklist from the input count."
         }
       ],
       "reference": {
-        "code": "sessions = int(input())\nfor number in range(1, sessions + 1):\n    print(f'Session {number}')\nprint('Ready.')\n",
+        "code": "sessions = int(input())\nfor number in range(1, sessions + 1):\n    print(f'Survey {number}')\nprint('Ready.')\n",
         "notes": [
           "A `for` loop over `range(1, sessions + 1)` states the numbering directly. range excludes its stop value, so adding one includes the final session.",
           "A manually updated counter with while can produce the same output. For a known sequence of integers, range avoids separate initialization and increment logic, reducing opportunities for off-by-one errors or a forgotten increment. This is mainly about clarity and correctness; neither approach is automatically fastest in every situation.",
@@ -410,7 +430,11 @@
         {
           "heading": "Name a reusable operation",
           "text": "`def` defines a function. Parameters are names for the values its caller supplies. The indented body does not run until you call the function.",
-          "code": "def total_cost(price, quantity):\n    return price * quantity\n\ncost = total_cost(7, 3)\nprint(cost)"
+          "code": "def after_damage(health, damage):\n    return health - damage\n\nremaining = after_damage(10, 3)\nprint(remaining)  # 7"
+        },
+        {
+          "heading": "Read the example",
+          "text": "At the call, the argument becomes the parameter's value. The return expression is calculated inside the helper and handed back to the place that called it. The outer code can store or display that result. Defining the helper alone never performs the calculation."
         },
         {
           "heading": "Return versus print",
@@ -480,7 +504,7 @@
     },
     {
       "id": "py-07-session-tool",
-      "version": 1,
+      "version": 2,
       "title": "Build your session planner",
       "xp": 30,
       "prerequisites": [
@@ -494,31 +518,35 @@
           "text": "The first expedition starts at the planning desk. Build a console tool that takes a cartographer’s name, budgets several equal survey sessions, and prints the checklist they will carry into the archive. A missing name is harmless. An impossible duration or count needs a warning."
         },
         {
-          "heading": "A tool you can keep",
-          "text": "Combine input, cleanup, decisions, a function, and a loop into a working session planner. Read the requirements, make one piece work, then add the next. Download the finished `.py` file to use with Python on your PC."
+          "heading": "Building a console tool",
+          "text": "A program joins several responsibilities. Input collects values, calculation produces numbers, and display formats the result. Keeping those responsibilities recognizable helps you identify what failed when a result looks wrong."
         },
         {
           "heading": "Combine conditions",
           "text": "The word `or` makes a condition true if either side is true. Use it when either of two invalid values should trigger the same response. Compare equality with `==`; an empty string is written `\"\"`.",
-          "code": "if width <= 0 or height <= 0:\n    print(\"Dimensions must be positive.\")\n\nif title == \"\":\n    title = \"Untitled\""
+          "code": "gate_sealed = True\nfog_too_thick = False\nif gate_sealed or fog_too_thick:\n    print(\"Wait at the gate\")\n# Wait at the gate"
         },
         {
-          "heading": "A sensible order",
-          "text": "Define your calculation function first. Read and clean the inputs. Choose the invalid or valid path. On the valid path, print the total and the checklist. Keep all checklist output inside the valid branch. Automated checks judge behavior. After passing, compare your solution with the reference. The optional tutor can help you reason through a difference."
+          "heading": "Read the example",
+          "text": "You have already practiced the pieces used here. The main challenge is deciding which actions belong together. The tiny example shows a decision that prevents later work for a blocked route. It does not contain the expedition report or checklist you will assemble."
+        },
+        {
+          "heading": "Your finished expedition planner",
+          "text": "Use the assignment contract to decide how the parts connect. The optional hints can suggest a starting point. After passing, compare the reference with your own approach and download the tool if you want to run it outside the workshop."
         }
       ],
       "brief": "Build the expedition planning tool. Print a time summary and a numbered survey checklist.",
       "requirements": [
         "Define `total_minutes(minutes_per_session, sessions)` so it returns the numeric product, and use it for your total.",
         "Read three inputs in order: name, minutes per session, number of `sessions`. Numeric inputs will be whole numbers.",
-        "Strip surrounding spaces from the name. If it is empty, use Learner.",
+        "Strip surrounding spaces from the name. If it is empty, use Cartographer.",
         "If either number is zero or negative, print only Enter positive numbers.",
-        "Otherwise print NAME: COUNT sessions, TOTAL minutes total. Then print Session 1 through Session COUNT, one per line.",
+        "Otherwise print NAME: COUNT sessions, TOTAL minutes total. Then print Survey 1 through Survey COUNT, one per line.",
         "Use the plural words sessions and minutes even when the count is one. Do not print input prompts or an extra Ready. line."
       ],
-      "example": "Input:\nDavid\n25\n3\n\nOutput:\nDavid: 3 sessions, 75 minutes total.\nSession 1\nSession 2\nSession 3",
+      "example": "Input:\nRowan\n25\n3\n\nOutput:\nRowan: 3 sessions, 75 minutes total.\nSurvey 1\nSurvey 2\nSurvey 3",
       "starter": "# 1. Define your total_minutes function.\n\n# 2. Read and clean the three inputs.\n\n# 3. Handle invalid numbers, or print the summary and checklist.\n",
-      "input": "David\n25\n3",
+      "input": "Rowan\n25\n3",
       "hints": [
         "Build in stages: get the three inputs working, then the total, then validation, then the checklist.",
         "Use `name.strip()` and compare the result with an empty string. For the numbers, combine the two `<= 0` checks with `or`.",
@@ -529,18 +557,18 @@
           "label": "Three sessions produce a summary and checklist",
           "public": true,
           "stdin": [
-            "David",
+            "Rowan",
             "25",
             "3"
           ],
-          "stdout": "David: 3 sessions, 75 minutes total.\nSession 1\nSession 2\nSession 3\n",
+          "stdout": "Rowan: 3 sessions, 75 minutes total.\nSurvey 1\nSurvey 2\nSurvey 3\n",
           "hint": "Check the summary punctuation and the inclusive checklist range."
         },
         {
           "label": "Zero duration is rejected",
           "public": true,
           "stdin": [
-            "David",
+            "Rowan",
             "0",
             "3"
           ],
@@ -548,32 +576,32 @@
           "hint": "Invalid numbers should produce only the helpful message."
         },
         {
-          "label": "A blank name becomes Learner",
+          "label": "A blank name becomes Cartographer",
           "public": false,
           "stdin": [
             "   ",
             "10",
             "1"
           ],
-          "stdout": "Learner: 1 sessions, 10 minutes total.\nSession 1\n",
+          "stdout": "Cartographer: 1 sessions, 10 minutes total.\nSurvey 1\n",
           "hint": "Strip whitespace before checking whether the name is empty."
         },
         {
           "label": "Names are cleaned and totals are calculated",
           "public": false,
           "stdin": [
-            "  Morgan  ",
+            "  Mira  ",
             "15",
             "2"
           ],
-          "stdout": "Morgan: 2 sessions, 30 minutes total.\nSession 1\nSession 2\n",
+          "stdout": "Mira: 2 sessions, 30 minutes total.\nSurvey 1\nSurvey 2\n",
           "hint": "Use the actual inputs and remove surrounding name whitespace."
         },
         {
           "label": "Negative session counts are rejected",
           "public": false,
           "stdin": [
-            "David",
+            "Rowan",
             "20",
             "-1"
           ],
@@ -584,7 +612,7 @@
           "label": "Zero sessions are rejected",
           "public": false,
           "stdin": [
-            "David",
+            "Rowan",
             "20",
             "0"
           ],
@@ -595,7 +623,7 @@
           "label": "The calculation function can be reused",
           "public": false,
           "stdin": [
-            "David",
+            "Rowan",
             "25",
             "1"
           ],
@@ -609,7 +637,7 @@
         }
       ],
       "reference": {
-        "code": "def total_minutes(minutes_per_session, sessions):\n    return minutes_per_session * sessions\n\nname = input().strip()\nif name == '':\n    name = 'Learner'\nminutes = int(input())\nsessions = int(input())\nif minutes <= 0 or sessions <= 0:\n    print('Enter positive numbers.')\nelse:\n    total = total_minutes(minutes, sessions)\n    print(f'{name}: {sessions} sessions, {total} minutes total.')\n    for number in range(1, sessions + 1):\n        print(f'Session {number}')\n",
+        "code": "def total_minutes(minutes_per_session, sessions):\n    return minutes_per_session * sessions\n\nname = input().strip()\nif name == '':\n    name = 'Cartographer'\nminutes = int(input())\nsessions = int(input())\nif minutes <= 0 or sessions <= 0:\n    print('Enter positive numbers.')\nelse:\n    total = total_minutes(minutes, sessions)\n    print(f'{name}: {sessions} sessions, {total} minutes total.')\n    for number in range(1, sessions + 1):\n        print(f'Survey {number}')\n",
         "notes": [
           "The calculation function has one job and returns its result. Input handling and presentation stay in the main program.",
           "The name is cleaned before checking for an empty string. A single invalid-input branch uses or to reject either nonpositive number.",

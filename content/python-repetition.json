@@ -3,7 +3,7 @@
   "title": "Loops and accumulated state",
   "badge": "Loop Wrangler",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "missions": [
     {
       "id": "py-repetition-01-checkpoint",
@@ -23,6 +23,10 @@
           "heading": "The idea",
           "text": "A loop applies an action repeatedly. Track the state before the first iteration and after each update. This checkpoint revisits the review loop using a general contract.",
           "code": "height = 2\nfor turn in range(3):\n    height = height + 4\nprint(height)  # 14"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Each visit to the loop body reads the current height and stores an updated height. The next visit starts from that update. Track the state before and after a turn rather than repeatedly starting from the original input."
         }
       ],
       "brief": "Return the platform position reached after `steps` equal winch turns from its starting position.",
@@ -120,6 +124,10 @@
           "heading": "The idea",
           "text": "`range(start, stop)` includes `start` and excludes `stop`. With its default positive step, it is empty when `start >= stop`. An accumulator initialized to zero naturally handles an empty interval.",
           "code": "for marker in range(3, 6):\n    print(marker)  # 3, 4, 5"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The small range prints 3, 4, and 5, stopping before 6. It teaches which markers are visited. Your helper still needs to decide what to keep across visits so its answer represents the whole route."
         }
       ],
       "brief": "Return the total toll from marker `start` up to, but not including, `stop`.",
@@ -211,7 +219,11 @@
         {
           "heading": "The idea",
           "text": "A loop can count only values that meet a condition. A counter and a running sum look similar, but their updates answer different questions. Keep the meaning of the accumulator clear.",
-          "code": "count = 0\nfor number in range(1, 5):\n    if number > 2:\n        count = count + 1\nprint(count)  # 2"
+          "code": "lit = 0\ncharge = 7\nif charge > 5:\n    lit = lit + 1\nprint(lit)  # 1"
+        },
+        {
+          "heading": "Read the example",
+          "text": "An update can be conditional even without a loop. The example changes one counter only if a single reading qualifies. Your function must apply the rule across a sequence and decide what one qualifying position contributes."
         }
       ],
       "brief": "Count the lit beacons from 1 through `stop`. A beacon is lit if its position is divisible by `factor`.",
@@ -316,6 +328,10 @@
           "heading": "The idea",
           "text": "`while` repeats as long as its condition is true. Unlike a fixed range, the number of iterations depends on state. Each iteration must make progress toward stopping.",
           "code": "torchlight = 10\nwhile torchlight > 0:\n    torchlight = torchlight - 3\nprint(torchlight)  # -2"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Python tests the condition before each visit, including the first. The body changes the state used by the next test. A condition that starts false runs no body at all, which matters for an already-complete task."
         }
       ],
       "brief": "Return how many whole-number halvings take the echo strength to 1 or less.",
@@ -414,7 +430,11 @@
         {
           "heading": "The idea",
           "text": "A decreasing state may cross below zero rather than land exactly on it. A condition such as `remaining != 0` can therefore be unsafe when subtraction skips over zero.",
-          "code": "remaining = 5\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 2"
+          "code": "torchlight = 5\nwhile torchlight > 0:\n    print(torchlight)\n    torchlight = torchlight - 2\n# 5\n# 3\n# 1"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Subtracting two from five visits five, three, and one before the next value becomes negative. Waiting for exact equality with zero would miss that ending. The assignment asks you to keep an additional count of the ticks."
         }
       ],
       "brief": "Return how many ticks it takes for the lantern charge to reach zero or below.",
@@ -507,6 +527,10 @@
           "heading": "The idea",
           "text": "`break` stops the nearest loop; code after that loop still runs. A `return` inside a loop exits the entire function. Either can be appropriate for a first-match search. A divisor divides a number with remainder zero.",
           "code": "for attempt in range(1, 8):\n    if attempt * attempt > 12:\n        print(attempt)\n        break\nprint(\"Search finished\")"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The sample exits the loop when it first reaches its stopping condition. The message after the loop still runs. A return would leave the whole function instead. Decide which behavior your first-match search needs."
         }
       ],
       "brief": "Return the smallest gear size of at least 2 that divides `number` evenly.",
@@ -606,6 +630,10 @@
           "heading": "The idea",
           "text": "`continue` skips the rest of the current iteration and moves to the next. It can keep a loop body focused on accepted values. An `if` around the work can express the same filtering.",
           "code": "for number in range(1, 5):\n    if number == 3:\n        continue\n    print(number)  # 1, 2, 4"
+        },
+        {
+          "heading": "Read the example",
+          "text": "When the skipped room is reached, Python moves to the next iteration without running the rest of that body. The print after continue is reached for the other rooms. Your assignment adds a running result that this example does not contain."
         }
       ],
       "brief": "Add the room costs from 1 through `stop`, excluding the sealed rooms at multiples of `factor`.",
@@ -698,6 +726,10 @@
           "heading": "The idea",
           "text": "Nested loops visit combinations: an outer row and an inner column. The inner loop runs fully for each row. Coordinates here start at zero. A checkerboard can classify a tile by whether `row + column` is even.",
           "code": "for row in range(2):\n    for column in range(3):\n        print(row, column)"
+        },
+        {
+          "heading": "Read the example",
+          "text": "For each outer row, the inner loop starts again and visits all of its columns. A two-by-three grid therefore visits six coordinate pairs. The assignment asks you to count only the pairs that satisfy its tile rule."
         }
       ],
       "brief": "Count the light tiles in a rectangular archive floor. A tile is light if the sum of its row and column is even.",
@@ -801,7 +833,11 @@
         {
           "heading": "The idea",
           "text": "A simulation may need both a success condition and a limit on work. Check whether the starting state already succeeds. A finite turn budget also handles cases that cannot make progress.",
-          "code": "turns = 0\nvalue = 0\nwhile value < 5 and turns < 3:\n    value = value + 2\n    turns = turns + 1"
+          "code": "energy = 0\nprint(energy >= 5)  # False\nenergy = energy + 2\nprint(energy >= 5)  # False\n# The comparison tests the current state. It does not perform another update."
+        },
+        {
+          "heading": "Read the example",
+          "text": "One condition can describe the goal and another can limit the effort allowed. Think about an already-met goal and a process that cannot improve before starting. Those cases determine what should happen before any update."
         }
       ],
       "brief": "Return how many turns the lift needs to reach its target, or `-1` if it cannot reach it in the allowed turns.",
@@ -915,7 +951,7 @@
     },
     {
       "id": "py-repetition-10-menu",
-      "version": 1,
+      "version": 2,
       "title": "Build a repeatable session console",
       "concepts": "Chapter project - command loop and accumulated state",
       "xp": 30,
@@ -932,24 +968,28 @@
           "heading": "A program that stays open",
           "text": "A command loop reads a command, performs an action, then waits for another. State lives across iterations. The workshop supplies all input lines in advance; the exported program accepts them interactively in a terminal. Every test includes `quit` so this is bounded by supplied input.",
           "code": "while True:\n    command = input()\n    if command == \"stop\":\n        break"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The loop above has just one command and no stored report. Each iteration reads a fresh line. Reaching its exit command ends the loop. Your console must extend that idea with commands that update and read persistent state."
         }
       ],
       "brief": "Build the field console that accepts `add`, `report`, and `quit` commands.",
       "requirements": [
         "Read commands using `input()` without prompts, ignoring surrounding whitespace and case. Start with zero sessions and zero total minutes.",
-        "add reads one extra line containing a valid non-negative integer duration, records it and prints nothing. report prints `Sessions: N | Total: T min`. quit prints `Finished.` and stops without reading anything else.",
+        "add reads one extra line containing a valid non-negative integer duration, records it and prints nothing. report prints `Surveys: N | Total: T min`. quit prints `Finished.` and stops without reading anything else.",
         "Any other command, including an empty command, prints `Unknown command` and continues without reading a duration. All tests eventually provide quit."
       ],
       "starter": "# Build the command loop and its session state.\n",
       "input": "add\n15\nadd\n25\nreport\nquit",
-      "example": "Input lines: add, 15, add, 25, report, quit\nOutput:\nSessions: 2 | Total: 40 min\nFinished.",
+      "example": "Input lines: add, 15, add, 25, report, quit\nOutput:\nSurveys: 2 | Total: 40 min\nFinished.",
       "hints": [
         "Keep the session count and total outside the repeated command handling.",
         "Each command consumes a different amount of input; only add reads a duration.",
         "A quit command should break the loop. Unknown commands should leave stored state unchanged."
       ],
       "reference": {
-        "code": "count = 0\ntotal = 0\nwhile True:\n    command = input().strip().lower()\n    if command == \"quit\":\n        print(\"Finished.\")\n        break\n    elif command == \"add\":\n        total = total + int(input())\n        count = count + 1\n    elif command == \"report\":\n        print(f\"Sessions: {count} | Total: {total} min\")\n    else:\n        print(\"Unknown command\")\n",
+        "code": "count = 0\ntotal = 0\nwhile True:\n    command = input().strip().lower()\n    if command == \"quit\":\n        print(\"Finished.\")\n        break\n    elif command == \"add\":\n        total = total + int(input())\n        count = count + 1\n    elif command == \"report\":\n        print(f\"Surveys: {count} | Total: {total} min\")\n    else:\n        print(\"Unknown command\")\n",
         "notes": [
           "The loop keeps state until quit, while each command has a small explicit behavior.",
           "This extends the session project with repeated interactions. Individual durations and file persistence are future extensions."
@@ -967,7 +1007,7 @@
             "report",
             "quit"
           ],
-          "stdout": "Sessions: 2 | Total: 40 min\nFinished.",
+          "stdout": "Surveys: 2 | Total: 40 min\nFinished.",
           "hint": "Check command normalization, state persistence and exactly which commands read a duration."
         },
         {
@@ -977,7 +1017,7 @@
             "report",
             "quit"
           ],
-          "stdout": "Sessions: 0 | Total: 0 min\nFinished.",
+          "stdout": "Surveys: 0 | Total: 0 min\nFinished.",
           "hint": "Check command normalization, state persistence and exactly which commands read a duration."
         },
         {
@@ -990,7 +1030,7 @@
             " REPORT ",
             " QUIT "
           ],
-          "stdout": "Unknown command\nSessions: 1 | Total: 0 min\nFinished.",
+          "stdout": "Unknown command\nSurveys: 1 | Total: 0 min\nFinished.",
           "hint": "Check command normalization, state persistence and exactly which commands read a duration."
         },
         {
@@ -1003,7 +1043,7 @@
             "report",
             "quit"
           ],
-          "stdout": "Sessions: 1 | Total: 7 min\nSessions: 1 | Total: 7 min\nFinished.",
+          "stdout": "Surveys: 1 | Total: 7 min\nSurveys: 1 | Total: 7 min\nFinished.",
           "hint": "Check command normalization, state persistence and exactly which commands read a duration."
         },
         {
@@ -1023,7 +1063,7 @@
             "report",
             "quit"
           ],
-          "stdout": "Unknown command\nSessions: 0 | Total: 0 min\nFinished.",
+          "stdout": "Unknown command\nSurveys: 0 | Total: 0 min\nFinished.",
           "hint": "Check command normalization, state persistence and exactly which commands read a duration."
         }
       ]

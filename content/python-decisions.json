@@ -3,7 +3,7 @@
   "title": "Decisions and Boolean logic",
   "badge": "Branch Weaver",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "missions": [
     {
       "id": "py-decisions-01-checkpoint",
@@ -23,6 +23,10 @@
           "heading": "The idea",
           "text": "Start with a fresh function rather than a repair. A conditional selects behavior from the contract. Explain an exact-boundary example to yourself before writing code.",
           "code": "if temperature < 0:\n    message = \"Below freezing\"\nelse:\n    message = \"Not below freezing\""
+        },
+        {
+          "heading": "Read the example",
+          "text": "The illustrative condition has two outcomes. Your gauge has a third meaningful case at equality, so trace a value above the threshold, exactly at it, and above it before choosing branches."
         }
       ],
       "brief": "Return the gate gauge status by comparing `value` with `limit`.",
@@ -126,7 +130,11 @@
         {
           "heading": "The idea",
           "text": "`and` requires both conditions to be true. Write each comparison as a full expression. Python also supports chained comparisons, such as `low <= value <= high`; both forms are valid.",
-          "code": "charge = 18\nhas_fuel = True\nprint(charge >= 16 and has_fuel)  # True"
+          "code": "has_rope = True\nhas_lantern = False\nprint(has_rope and has_lantern)  # False\nhas_lantern = True\nprint(has_rope and has_lantern)  # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The two example flags are separate facts. The combined result is `True` only if both are `True`. If either changes to `False`, the combination becomes `False`. Your pressure band similarly requires more than one condition to hold at once."
         }
       ],
       "brief": "Return whether the lift pressure `value` falls within the inclusive safe band from `low` to `high`.",
@@ -249,6 +257,10 @@
           "heading": "The idea",
           "text": "`or` requires at least one condition to be true. Its inclusive meaning includes the case where both are true. For this task the supplied flags are actual Boolean values.",
           "code": "has_stairway = False\nhas_lift = True\nprint(has_stairway or has_lift)  # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "One available route is enough in the example. Both available also succeeds, because Python's or includes that case. You still need to translate the assignment's two credentials into the correct inputs and returned value."
         }
       ],
       "brief": "Return whether a visitor may enter using a ticket or staff access.",
@@ -340,7 +352,11 @@
         {
           "heading": "The idea",
           "text": "`not` reverses a truth value. Naming a flag clearly helps you decide whether the requirement needs it directly or negated. Parentheses can make combinations easier to read.",
-          "code": "sealed = True\nprint(not sealed)  # False"
+          "code": "sealed = True\nprint(sealed)      # True\nprint(not sealed)  # False"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The first example prints the sealed flag itself, and the next prints its opposite. Reversing a flag is useful when a rule is expressed in terms of a blocker. Decide what each input actually means before combining them."
         }
       ],
       "brief": "Return whether the lift may start, given whether it is connected and whether maintenance mode is active.",
@@ -433,6 +449,10 @@
           "heading": "The idea",
           "text": "An `if/elif/else` chain runs the first matching branch. Broad conditions placed too early can swallow more specific cases. A small set of boundary examples helps establish the order.",
           "code": "if points < 10:\n    rank = \"Starter\"\nelif points < 30:\n    rank = \"Growing\"\nelse:\n    rank = \"Experienced\""
+        },
+        {
+          "heading": "Read the example",
+          "text": "An `elif` is considered only when all earlier conditions failed. A value caught by an earlier broad condition never reaches a later narrow one. Trace the first value in every band to check that the order expresses your rule."
         }
       ],
       "brief": "Return the lantern’s battery band for the supplied percentage.",
@@ -542,7 +562,11 @@
         {
           "heading": "The idea",
           "text": "When rules mix alternatives and blockers, group the alternatives before applying the shared blocker. Parentheses document the policy, even when another expression could produce the same answer.",
-          "code": "member = True\nguest_pass = False\nclosed = True\nprint((member or guest_pass) and not closed)  # False"
+          "code": "floor = 2\nextra = 3\nprint(floor + extra * 2)    # 8\nprint((floor + extra) * 2)  # 10"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Parentheses make a group behave as one input to another operation. The simple arithmetic example shows how a group changes evaluation. Apply that grouping idea to the alternatives and the blocker in the permission rule."
         }
       ],
       "brief": "Return whether someone may edit the archive’s master map.",
@@ -665,6 +689,10 @@
           "heading": "The idea",
           "text": "A guard clause handles a special case and returns early. The remaining code can then assume the guard did not apply. This often makes exceptional cases easier to see.",
           "code": "def price_label(quantity):\n    if quantity < 0:\n        return \"Invalid\"\n    return f\"Quantity: {quantity}\""
+        },
+        {
+          "heading": "Read the example",
+          "text": "Returning from the early branch ends the entire call. The last line of the helper runs only if that branch was skipped. This can make one special case explicit without wrapping all remaining work in another block."
         }
       ],
       "brief": "Classify a request for lift time as invalid, too long, or ready.",
@@ -769,6 +797,10 @@
           "heading": "The idea",
           "text": "`lower()` returns lowercase text. The `in` operator checks membership: for strings it checks whether one string occurs inside another. Exact command choices are better expressed as explicit equality alternatives here, since a substring is not necessarily a whole command.",
           "code": "word = \"  LANTERN  \"\nprint(word.strip().lower())  # lantern\nprint(\"ant\" in \"lantern\")    # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The cleaned example word has the same meaning as its padded uppercase input. A substring check answers whether characters occur inside a word. It does not establish that the whole word is an accepted command."
         }
       ],
       "brief": "Return whether the command names one valid direction for the cartographer’s next move.",
@@ -879,6 +911,10 @@
           "heading": "The idea",
           "text": "Some decisions involve two ranges instead of one value. Draw simple intervals on paper before coding, including one that just touches another. The contract decides whether touching counts.",
           "code": "left = 3\nright = 8\npoint = 8\nprint(left <= point <= right)  # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The point example checks one value against a span, including the endpoint. The assignment has two spans. Draw them on paper and look for what distinguishes separated spans from those sharing even one point."
         }
       ],
       "brief": "Return whether the survey teams’ two inclusive watch windows overlap.",
@@ -1007,6 +1043,10 @@
           "heading": "The idea",
           "text": "A useful policy defines what happens when several conditions apply at once. Priority is part of the specification. Test combinations, not only one blocker at a time.",
           "code": "def queue_label(count, paused):\n    if paused:\n        return \"paused\"\n    if count == 0:\n        return \"empty\"\n    return \"waiting\""
+        },
+        {
+          "heading": "Read the example",
+          "text": "Two rules can both apply to one request. The first returning branch determines the result, so writing each condition correctly is only part of the job. Decide which message should win when several blockers occur together."
         }
       ],
       "brief": "Return the lift dispatcher’s status for a proposed survey session.",
@@ -1021,7 +1061,7 @@
       "example": "dispatch_status(20, 20, True, False) -> 'ready'\ndispatch_status(0, 0, False, True) -> 'invalid'",
       "hints": [
         "Try an input with two simultaneous blockers.",
-        "The first applicable rule owns the answer.",
+        "The first applirope rule owns the answer.",
         "A sequence of guarded returns can mirror the stated priority without deeply nested code."
       ],
       "tests": [

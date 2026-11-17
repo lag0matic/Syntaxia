@@ -101,7 +101,7 @@
       "text": [
         "Strings are text. Methods such as strip return a new string; use the returned value. `strip` removes whitespace at both ends, not spaces inside a name."
       ],
-      "code": "name = \"  Radio room  \"\nclean = name.strip()\nprint(clean)  # Radio room",
+      "code": "name = \"  Lantern room  \"\nclean = name.strip()\nprint(clean)  # Lantern room",
       "pitfall": "Calling `name.strip()` alone does not update name.",
       "related": [
         "names",
@@ -663,7 +663,7 @@
       "text": [
         "Lists are ordered and mutable. `len(items)` gives their length, and `items[0]` reads the first element. Indexes refer to positions, not values. Lists may be empty."
       ],
-      "code": "devices = [\"Radio\", \"Printer\"]\nprint(len(devices))\nprint(devices[0])",
+      "code": "devices = [\"Lantern\", \"Winch\"]\nprint(len(devices))\nprint(devices[0])",
       "pitfall": "A list of length n has last positive index `n - 1`. Accessing an absent index raises `IndexError`.",
       "related": [
         "list-slices",
@@ -908,7 +908,7 @@
       "text": [
         "A dictionary maps keys to values. Use braces for a literal and square brackets with a key for required lookup. Insertion order is preserved in Python dictionaries."
       ],
-      "code": "device = {\"name\": \"Radio\", \"quantity\": 2}\nprint(device[\"name\"])",
+      "code": "device = {\"name\": \"Lantern\", \"quantity\": 2}\nprint(device[\"name\"])",
       "pitfall": "A missing required key raises `KeyError`. Dictionaries use keys rather than list positions.",
       "related": [
         "dict-get",
@@ -1115,7 +1115,7 @@
       "text": [
         "Put `f` before a quoted string and surround an expression with braces to include its value. The expression is evaluated when that string is built."
       ],
-      "code": "device = \"Radio\"\nprint(f\"Ready: {device}\")",
+      "code": "device = \"Lantern\"\nprint(f\"Ready: {device}\")",
       "pitfall": "Without the `f`, `{device}` is displayed as literal text.",
       "related": [
         "names",
@@ -1186,7 +1186,7 @@
       "text": [
         "A keyword argument uses `parameter=value` inside a call. The keyword must match the definition. Naming arguments can make a call clearer when their meanings are easy to swap."
       ],
-      "code": "def label(item, location):\n    return f\"{item}: {location}\"\n\nprint(label(location=\"Desk\", item=\"Radio\"))",
+      "code": "def label(item, location):\n    return f\"{item}: {location}\"\n\nprint(label(location=\"Camp\", item=\"Lantern\"))",
       "pitfall": "If you mix positional and keyword arguments, positional ones come first.",
       "related": [
         "parameters",

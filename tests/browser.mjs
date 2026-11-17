@@ -51,7 +51,7 @@ try {
   const { course } = await (await page.request.get(`${base}/api/bootstrap`)).json();
   const foundations = course.chapters.find(chapter => chapter.id === 'python-foundations');
   for (const id of Object.keys(solutions)) if (!foundations.mission_ids.includes(id)) delete solutions[id];
-  solutions['py-05-loops'] = 'sessions = int(input())\nnumber = 1\nwhile number <= sessions:\n    print(f"Session {number}")\n    number += 1\nprint("Ready.")\n';
+  solutions['py-05-loops'] = 'sessions = int(input())\nnumber = 1\nwhile number <= sessions:\n    print(f"Survey {number}")\n    number += 1\nprint("Ready.")\n';
   assert.equal(await page.locator('#compare').isVisible(), false);
   let index = 0;
   for (const [id, source] of Object.entries(solutions)) {

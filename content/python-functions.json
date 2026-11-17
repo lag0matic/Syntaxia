@@ -2,12 +2,12 @@
   "id": "python-functions",
   "title": "Functions and returned values",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "badge": "Function Builder",
   "missions": [
     {
       "id": "py-fn-01-call",
-      "version": 1,
+      "version": 2,
       "title": "A definition is not a call",
       "concepts": "Reading code · def · execution order",
       "xp": 10,
@@ -25,6 +25,10 @@
           "code": "def test_beacon():\n    print(\"Beacon lit\")\n\nprint(\"Before\")\ntest_beacon()\nprint(\"After\")"
         },
         {
+          "heading": "Read the example",
+          "text": "Read the example from its first line. Python saves the function body, continues to the first outer print, and enters the saved body only when it reaches the call. After the function finishes, execution resumes on the line after the call."
+        },
+        {
           "heading": "Follow the detour",
           "text": "At `test_beacon()`, execution enters the function, prints its message, then returns to the next line after the call. Predict the starter output before running it. Add only the missing call; this first mission is about reading the route through the code."
         }
@@ -34,8 +38,8 @@
         "Call `announce_ready` between the two existing outer print statements.",
         "Keep the function and the existing printed messages unchanged. The three lines should appear in the order shown."
       ],
-      "starter": "def announce_ready():\n    print(\"Workshop ready\")\n\nprint(\"Starting\")\n# Call the function here.\nprint(\"Finished\")\n",
-      "example": "Starting\nWorkshop ready\nFinished",
+      "starter": "def announce_ready():\n    print(\"Archive ready\")\n\nprint(\"Starting\")\n# Call the function here.\nprint(\"Finished\")\n",
+      "example": "Starting\nArchive ready\nFinished",
       "input": "",
       "hints": [
         "Which indented line never gets visited when you run the starter?",
@@ -47,7 +51,7 @@
           "label": "The call happens between Starting and Finished",
           "public": true,
           "stdin": [],
-          "stdout": "Starting\nWorkshop ready\nFinished\n",
+          "stdout": "Starting\nArchive ready\nFinished\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
@@ -57,12 +61,12 @@
           "args": [],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Workshop ready",
+          "call_stdout": "Archive ready",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         }
       ],
       "reference": {
-        "code": "def announce_ready():\n    print(\"Workshop ready\")\n\nprint(\"Starting\")\nannounce_ready()\nprint(\"Finished\")\n",
+        "code": "def announce_ready():\n    print(\"Archive ready\")\n\nprint(\"Starting\")\nannounce_ready()\nprint(\"Finished\")\n",
         "notes": [
           "The definition stores the behavior; the later call runs it. Moving the call changes when its output appears.",
           "Writing `announce_ready` without parentheses would refer to the function but would not execute its body."
@@ -72,7 +76,7 @@
     },
     {
       "id": "py-fn-02-define",
-      "version": 1,
+      "version": 2,
       "title": "Package a repeated action",
       "concepts": "Define a function · call it twice",
       "xp": 10,
@@ -90,17 +94,21 @@
           "code": "def print_separator():\n    print(\"----------\")\n\nprint_separator()\nprint_separator()"
         },
         {
+          "heading": "Read the example",
+          "text": "Both calls refer to the same definition. The separator appears twice because Python enters the body once for each call. If you change the definition, both calls use the new behavior. You still need only one copy of the body."
+        },
+        {
           "heading": "One definition, several calls",
           "text": "Define the behavior once, then call it wherever needed. Repeating a function call is fine. Repeating its whole body makes later changes harder to keep consistent."
         }
       ],
-      "brief": "Define `show_prompt` with no parameters. Its body prints Choose a tool.",
+      "brief": "Define `show_prompt` with no parameters. Its body prints Choose a relic.",
       "requirements": [
-        "Define `show_prompt` with no parameters. Its body prints Choose a tool.",
+        "Define `show_prompt` with no parameters. Its body prints Choose a relic.",
         "Call `show_prompt` twice after its definition. The final output is two identical lines."
       ],
       "starter": "# Define show_prompt here.\n\n# Call it twice below.\n",
-      "example": "Choose a tool.\nChoose a tool.",
+      "example": "Choose a relic.\nChoose a relic.",
       "input": "",
       "hints": [
         "There should be one `def` statement and two separate calls.",
@@ -112,7 +120,7 @@
           "label": "The action runs twice",
           "public": true,
           "stdin": [],
-          "stdout": "Choose a tool.\nChoose a tool.\n",
+          "stdout": "Choose a relic.\nChoose a relic.\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
@@ -122,12 +130,12 @@
           "args": [],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Choose a tool.",
+          "call_stdout": "Choose a relic.",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         }
       ],
       "reference": {
-        "code": "def show_prompt():\n    print(\"Choose a tool.\")\n\nshow_prompt()\nshow_prompt()\n",
+        "code": "def show_prompt():\n    print(\"Choose a relic.\")\n\nshow_prompt()\nshow_prompt()\n",
         "notes": [
           "The named function describes the repeated action. If the message changes, there is one body to edit.",
           "There is no return value needed for this display-only action. Later missions separate calculations from display."
@@ -137,7 +145,7 @@
     },
     {
       "id": "py-fn-03-parameter",
-      "version": 1,
+      "version": 2,
       "title": "One function, different values",
       "concepts": "One parameter · supplied arguments",
       "xp": 10,
@@ -152,7 +160,11 @@
         {
           "heading": "A parameter is a local name",
           "text": "A parameter appears inside the definition parentheses. Each call supplies an argument: the actual value the parameter will refer to during that call.",
-          "code": "def announce_gate(gate):\n    print(f\"Gate: {gate}\")\n\nannounce_gate(\"North\")\nannounce_gate(\"West\")"
+          "code": "def ring_bell(count):\n    print(count + 1)\n\nring_bell(3)  # 4\nring_bell(6)  # 7"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Each call gives the same parameter a different number. The body calculates with that call’s value, so the first prints 4 and the second prints 7. Your greeting will use a text argument and a different expression."
         },
         {
           "heading": "Read the contract",
@@ -164,8 +176,8 @@
         "Define `greet(learner)` to print Hello, NAME! using its parameter.",
         "Keep the two sample calls. The function must also work with other names; do not hard-code them."
       ],
-      "starter": "def greet(learner):\n    pass\n\ngreet(\"David\")\ngreet(\"Morgan\")\n",
-      "example": "greet(\"David\") prints Hello, David!\ngreet(\"Morgan\") prints Hello, Morgan!",
+      "starter": "def greet(learner):\n    pass\n\ngreet(\"Rowan\")\ngreet(\"Mira\")\n",
+      "example": "greet(\"Rowan\") prints Hello, Rowan!\ngreet(\"Mira\") prints Hello, Mira!",
       "input": "",
       "hints": [
         "The parameter `learner` already contains the supplied name when the body runs.",
@@ -174,27 +186,27 @@
       ],
       "tests": [
         {
-          "label": "greet('David')",
+          "label": "greet('Rowan')",
           "public": true,
           "function": "greet",
           "args": [
-            "David"
+            "Rowan"
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Hello, David!",
+          "call_stdout": "Hello, Rowan!",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         },
         {
-          "label": "greet('Morgan')",
+          "label": "greet('Mira')",
           "public": true,
           "function": "greet",
           "args": [
-            "Morgan"
+            "Mira"
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Hello, Morgan!",
+          "call_stdout": "Hello, Mira!",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         },
         {
@@ -211,7 +223,7 @@
         }
       ],
       "reference": {
-        "code": "def greet(learner):\n    print(f\"Hello, {learner}!\")\n\ngreet(\"David\")\ngreet(\"Morgan\")\n",
+        "code": "def greet(learner):\n    print(f\"Hello, {learner}!\")\n\ngreet(\"Rowan\")\ngreet(\"Mira\")\n",
         "notes": [
           "The same body handles every name. The argument changes from call to call; the parameter name does not."
         ]
@@ -220,7 +232,7 @@
     },
     {
       "id": "py-fn-04-names",
-      "version": 1,
+      "version": 2,
       "title": "The caller can use another name",
       "concepts": "Arguments by value · caller names",
       "xp": 10,
@@ -230,25 +242,29 @@
       "lesson": [
         {
           "heading": "Mark the selected gear",
-          "text": "The desk can call the thing it picked “selected equipment” while the label printer calls it a device. What matters is the value passed across the boundary. If the desk switches gear, the printed label should switch too."
+          "text": "The desk can call the thing it picked “selected equipment” while the label writer calls it a device. What matters is the value passed across the boundary. If the desk switches gear, the printed label should switch too."
         },
         {
           "heading": "Names do not need to match",
           "text": "An argument can be a variable with a completely different name. Python evaluates that argument and binds the resulting value to the parameter.",
-          "code": "def show_project(title):\n    print(f\"Project: {title}\")\n\ncurrent_project = \"Archive map\"\nshow_project(current_project)"
+          "code": "def inspect_map(width):\n    print(width + 1)\n\nmap_width = 4\ninspect_map(map_width)  # 5"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The outside name is `map_width` and the parameter is `width`. Python evaluates the outside name before the call, then binds the number 4 to the parameter. The helper can be called by another part of the program that uses a different outside name."
         },
         {
           "heading": "Find the boundary",
           "text": "Read your calls from outside inward: what value does this outside variable hold, and which parameter receives it? The function should use its parameter rather than reaching back to an outside variable."
         }
       ],
-      "brief": "Repair `label_device(device_name)` so it prints Device: NAME using its parameter.",
+      "brief": "Repair `label_device(device_name)` so it prints Relic: NAME using its parameter.",
       "requirements": [
-        "Repair `label_device(device_name)` so it prints Device: NAME using its parameter.",
+        "Repair `label_device(device_name)` so it prints Relic: NAME using its parameter.",
         "Keep the sample outside variable named `selected_device` and its call. The function must work with any supplied name."
       ],
-      "starter": "def label_device(device_name):\n    print(f\"Device: {selected_device}\")\n\nselected_device = \"Headset\"\nlabel_device(selected_device)\n",
-      "example": "label_device(\"Headset\") prints Device: Headset\nlabel_device(\"Radio\") prints Device: Radio",
+      "starter": "def label_device(device_name):\n    print(f\"Relic: {selected_device}\")\n\nselected_device = \"Compass\"\nlabel_device(selected_device)\n",
+      "example": "label_device(\"Compass\") prints Relic: Compass\nlabel_device(\"Lantern\") prints Relic: Lantern",
       "input": "",
       "hints": [
         "The starter looks correct for its one sample, but it ignores the supplied argument.",
@@ -257,54 +273,54 @@
       ],
       "tests": [
         {
-          "label": "label_device('Headset')",
+          "label": "label_device('Compass')",
           "public": true,
           "function": "label_device",
           "args": [
-            "Headset"
+            "Compass"
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Device: Headset",
+          "call_stdout": "Relic: Compass",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         },
         {
-          "label": "label_device('Radio')",
+          "label": "label_device('Lantern')",
           "public": true,
           "function": "label_device",
           "args": [
-            "Radio"
+            "Lantern"
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Device: Radio",
+          "call_stdout": "Relic: Lantern",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         },
         {
-          "label": "label_device('Printer')",
+          "label": "label_device('Winch')",
           "public": false,
           "function": "label_device",
           "args": [
-            "Printer"
+            "Winch"
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Device: Printer",
+          "call_stdout": "Relic: Winch",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         }
       ],
       "reference": {
-        "code": "def label_device(device_name):\n    print(f\"Device: {device_name}\")\n\nselected_device = \"Headset\"\nlabel_device(selected_device)\n",
+        "code": "def label_device(device_name):\n    print(f\"Relic: {device_name}\")\n\nselected_device = \"Compass\"\nlabel_device(selected_device)\n",
         "notes": [
           "Using `device_name` makes the behavior depend on the actual argument. Matching the parameter name to an outside variable is unnecessary.",
-          "The initial code accidentally worked for Headset. Testing another argument exposes the hidden dependency."
+          "The initial code accidentally worked for Compass. Testing another argument exposes the hidden dependency."
         ]
       },
       "boss": false
     },
     {
       "id": "py-fn-05-order",
-      "version": 1,
+      "version": 2,
       "title": "Two arguments, two jobs",
       "concepts": "Positional arguments · parameter order",
       "xp": 10,
@@ -319,7 +335,11 @@
         {
           "heading": "Position establishes the match",
           "text": "With ordinary positional arguments, the first value goes to the first parameter, the second to the second. Meaningful parameter names help you remember the order.",
-          "code": "def show_route(origin, destination):\n    print(f\"{origin} -> {destination}\")\n\nshow_route(\"Base camp\", \"East gallery\")"
+          "code": "def show_gap(target, current):\n    print(target - current)\n\nshow_gap(9, 4)  # 5\nshow_gap(4, 9)  # -5"
+        },
+        {
+          "heading": "Read the example",
+          "text": "In the first call, `target` receives 9 and `current` receives 4. Swapping the arguments reverses the subtraction. Parameter positions determine the mapping even when both arguments have the same type."
         },
         {
           "heading": "Trace before fixing",
@@ -329,10 +349,10 @@
       "brief": "Keep `show_item(item, location)` unchanged and repair the argument order in the sample call.",
       "requirements": [
         "Keep `show_item(item, location)` unchanged and repair the argument order in the sample call.",
-        "The supplied `item` is Radio and its `location` is Desk. Print Radio @ Desk."
+        "The supplied `item` is Lantern and its `location` is Camp. Print Lantern @ Camp."
       ],
-      "starter": "def show_item(item, location):\n    print(f\"{item} @ {location}\")\n\nitem_name = \"Radio\"\nroom_name = \"Desk\"\nshow_item(room_name, item_name)\n",
-      "example": "Radio @ Desk",
+      "starter": "def show_item(item, location):\n    print(f\"{item} @ {location}\")\n\nitem_name = \"Lantern\"\nroom_name = \"Camp\"\nshow_item(room_name, item_name)\n",
+      "example": "Lantern @ Camp",
       "input": "",
       "hints": [
         "The parameter `item` should receive the value stored in `item_name`.",
@@ -341,28 +361,28 @@
       ],
       "tests": [
         {
-          "label": "The radio belongs at the desk",
+          "label": "The lantern belongs at the desk",
           "public": true,
           "stdin": [],
-          "stdout": "Radio @ Desk\n",
+          "stdout": "Lantern @ Camp\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
-          "label": "show_item('Printer', 'Bench')",
+          "label": "show_item('Winch', 'Bench')",
           "public": false,
           "function": "show_item",
           "args": [
-            "Printer",
+            "Winch",
             "Bench"
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Printer @ Bench",
+          "call_stdout": "Winch @ Bench",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         }
       ],
       "reference": {
-        "code": "def show_item(item, location):\n    print(f\"{item} @ {location}\")\n\nitem_name = \"Radio\"\nroom_name = \"Desk\"\nshow_item(item_name, room_name)\n",
+        "code": "def show_item(item, location):\n    print(f\"{item} @ {location}\")\n\nitem_name = \"Lantern\"\nroom_name = \"Camp\"\nshow_item(item_name, room_name)\n",
         "notes": [
           "The parameter order is part of the function contract. Swapping valid strings produces no exception, but changes the meaning."
         ]
@@ -371,7 +391,7 @@
     },
     {
       "id": "py-fn-06-two",
-      "version": 1,
+      "version": 2,
       "title": "Build a two-parameter action",
       "concepts": "Independent practice · two parameters",
       "xp": 10,
@@ -386,7 +406,11 @@
         {
           "heading": "A small variation",
           "text": "Use the same parameter-and-argument pattern in a new context. The checks will supply both values. Nothing inside the function needs to ask for input.",
-          "code": "def show_score(player, points):\n    print(f\"{player}: {points} points\")"
+          "code": "def show_remaining(health, damage):\n    print(health - damage)\n\nshow_remaining(10, 3)  # 7\nshow_remaining(6, 2)   # 4"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Each call supplies two independent values. The helper displays a calculation using both, without reading input itself. Your copying-desk helper also uses two arguments, but must construct the message described by its own contract."
         },
         {
           "heading": "Keep the output contract visible",
@@ -399,7 +423,7 @@
         "Use the word copies even when the number is one. This lesson is about arguments, not pluralization."
       ],
       "starter": "# Define announce_job here.\n\n# Add a sample call if you want to see output with Run.\n",
-      "example": "announce_job(\"Bracket\", 3) prints Bracket: 3 copies",
+      "example": "announce_job(\"Map\", 3) prints Map: 3 copies",
       "input": "",
       "hints": [
         "There are two parameters: one text value and one number.",
@@ -408,16 +432,16 @@
       ],
       "tests": [
         {
-          "label": "announce_job('Bracket', 3)",
+          "label": "announce_job('Map', 3)",
           "public": true,
           "function": "announce_job",
           "args": [
-            "Bracket",
+            "Map",
             3
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Bracket: 3 copies",
+          "call_stdout": "Map: 3 copies",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         },
         {
@@ -434,21 +458,21 @@
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         },
         {
-          "label": "announce_job('Cable clip', 8)",
+          "label": "announce_job('Rope clip', 8)",
           "public": false,
           "function": "announce_job",
           "args": [
-            "Cable clip",
+            "Rope clip",
             8
           ],
           "kwargs": {},
           "expected": null,
-          "call_stdout": "Cable clip: 8 copies",
+          "call_stdout": "Rope clip: 8 copies",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything."
         }
       ],
       "reference": {
-        "code": "def announce_job(job_name, copies):\n    print(f\"{job_name}: {copies} copies\")\n\nannounce_job(\"Bracket\", 3)\n",
+        "code": "def announce_job(job_name, copies):\n    print(f\"{job_name}: {copies} copies\")\n\nannounce_job(\"Map\", 3)\n",
         "notes": [
           "The function has one display responsibility and receives all the data it needs. A sample call helps manual testing, but the independent checks exercise other values."
         ]
@@ -472,7 +496,11 @@
         {
           "heading": "A returned value belongs to the caller",
           "text": "`print` sends text to the output panel. `return` hands a value back to the calling expression. The caller can then print it, store it, or calculate with it.",
-          "code": "def double(value):\n    return value * 2\n\nanswer = double(6)\nprint(answer)"
+          "code": "def remaining_oil(oil, used):\n    return oil - used\n\nremaining = remaining_oil(10, 3)\nprint(remaining + 2)  # 9"
+        },
+        {
+          "heading": "Read the example",
+          "text": "In the example the returned number becomes the value of the call expression. The caller then does another calculation with it. Printing inside the helper would produce a visible line, but that line would not provide a number to the caller's arithmetic."
         },
         {
           "heading": "Checks can inspect the result",
@@ -559,6 +587,10 @@
           "heading": "Two different channels",
           "text": "A function can display a number and still return no useful value. If it reaches its end without `return`, the returned value is `None`, representing the absence of a value.",
           "code": "def broken_double(value):\n    print(value * 2)\n\nanswer = broken_double(4)\nprint(answer)\n# Output: 8, then None"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The first output comes from inside the helper. The second comes from printing what the call returned. Those are different events. Reaching the end of a function without a return statement gives the caller `None` even when the body printed something useful."
         },
         {
           "heading": "Repair the boundary",
@@ -651,7 +683,11 @@
         {
           "heading": "A call is an expression",
           "text": "A function call can appear on the right side of an assignment. The returned value, not the function, becomes the value of that variable.",
-          "code": "def square(number):\n    return number * number\n\narea = square(4)\nprint(area)\nprint(area + 2)"
+          "code": "def square(side):\n    return side * side\n\nmap_area = square(4)\nprint(map_area)      # 16\nprint(map_area + 2)  # 18"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A returned value can be saved and read more than once. The second print above does another calculation without changing the saved value. Notice that assignment stores the answer of the call, rather than arranging for the call to repeat whenever the name is used."
         },
         {
           "heading": "Keep responsibilities separate",
@@ -732,6 +768,10 @@
           "code": "def square(number):\n    return number * number\n\nprint(f\"Map area: {square(5)}\")"
         },
         {
+          "heading": "Read the example",
+          "text": "Python evaluates the expression inside the braces before formatting the message. A function call there follows the same argument and return rules as a call on its own line. The outer print is responsible for display."
+        },
+        {
           "heading": "Same call, different location",
           "text": "Putting a call in an f-string does not change parameter matching or return behavior. The call must still include its arguments. This is the pattern you used in the demo project."
         }
@@ -797,7 +837,11 @@
         {
           "heading": "A name can explain an expression",
           "text": "A long expression can be correct yet difficult to follow. A meaningful intermediate variable gives its result a name and makes reuse straightforward.",
-          "code": "area = width * height\nprint(f\"Area: {area}\")"
+          "code": "width = 3\nheight = 4\nmap_area = width * height\nprint(f\"Area: {map_area}\")       # Area: 12\nprint(f\"Tiles: {map_area + 1}\")  # Tiles: 13"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The map example separates a calculation from the places that use it. Both output lines read the same saved value. This makes a repeated calculation easier to inspect and reduces the chance of two copies drifting apart during an edit."
         },
         {
           "heading": "Preserve behavior while changing structure",
@@ -873,6 +917,10 @@
           "code": "def double(value):\n    return value * 2\n\noperation = double\nanswer = double(6)"
         },
         {
+          "heading": "Read the example",
+          "text": "Without parentheses, the assignment stores a reference to the function itself. With parentheses and arguments, it runs the function and stores what comes back. These are both valid assignments, but the values they produce can be used for different purposes."
+        },
+        {
           "heading": "Why the starter fails",
           "text": "The starter tries to add 5 to a function object. That is not the number it intended to calculate. Repair the assignment rather than changing the arithmetic or the helper."
         }
@@ -938,7 +986,11 @@
         {
           "heading": "One result can become another argument",
           "text": "Functions compose when one function supplies a value that another can use. Read nested calls from the inside out, or name the intermediate result.",
-          "code": "def double(value):\n    return value * 2\n\ndef add_one(value):\n    return value + 1\n\nresult = add_one(double(4))"
+          "code": "def double(value):\n    return value * 2\n\ndef add_one(value):\n    return value + 1\n\nresult = add_one(double(4))\nprint(result)  # 9"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Follow the example one call at a time. The result of the inner operation becomes the argument for the outer operation. Reversing the order changes the result when the operations do not commute. Each helper still owns just its own transformation."
         },
         {
           "heading": "Keep the flow explicit",
@@ -1010,7 +1062,7 @@
     },
     {
       "id": "py-fn-14-keywords",
-      "version": 1,
+      "version": 2,
       "title": "Make the arguments explicit",
       "concepts": "Keyword arguments · named calls",
       "xp": 10,
@@ -1028,6 +1080,10 @@
           "code": "def describe_box(width, height):\n    return f\"{width} by {height}\"\n\nprint(describe_box(height=3, width=8))"
         },
         {
+          "heading": "Read the example",
+          "text": "The caller names which parameter each value belongs to. That is why the order of the two keyword arguments above can differ from the order in the definition. The keyword must match the definition. A variable used as its value can have any descriptive name."
+        },
+        {
           "heading": "Names belong to the definition",
           "text": "The keyword on the left must match a parameter name. The value on the right may come from any expression or outside variable. Positional arguments must come before keyword arguments if you mix the two styles."
         }
@@ -1039,8 +1095,8 @@
         "Print the returned label. Use no input prompts."
       ],
       "starter": "def make_label(device, location):\n    return f\"{device} @ {location}\"\n\nselected_device = input()\nselected_location = input()\nlabel = make_label(selected_location, selected_device)\nprint(label)\n",
-      "example": "Input: Radio, then Desk\nOutput: Radio @ Desk",
-      "input": "Radio\nDesk",
+      "example": "Input: Lantern, then Camp\nOutput: Lantern @ Camp",
+      "input": "Lantern\nCamp",
       "hints": [
         "The values are fine; their mapping to the parameters is wrong.",
         "Use the function parameter names as the keywords, not the outside variable names.",
@@ -1051,37 +1107,37 @@
           "label": "The named arguments reach the right places",
           "public": true,
           "stdin": [
-            "Radio",
-            "Desk"
+            "Lantern",
+            "Camp"
           ],
-          "stdout": "Radio @ Desk\n",
+          "stdout": "Lantern @ Camp\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
           "label": "A different label",
           "public": false,
           "stdin": [
-            "Printer",
+            "Winch",
             "Bench"
           ],
-          "stdout": "Printer @ Bench\n",
+          "stdout": "Winch @ Bench\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
-          "label": "make_label(location='Shelf', device='Headset')",
+          "label": "make_label(location='Rack', device='Compass')",
           "public": false,
           "function": "make_label",
           "args": [],
           "kwargs": {
-            "location": "Shelf",
-            "device": "Headset"
+            "location": "Rack",
+            "device": "Compass"
           },
-          "expected": "Headset @ Shelf",
+          "expected": "Compass @ Rack",
           "call_stdout": "",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything.",
           "stdin": [
-            "Radio",
-            "Desk"
+            "Lantern",
+            "Camp"
           ]
         }
       ],
@@ -1111,7 +1167,11 @@
         {
           "heading": "Let a caller omit one value",
           "text": "A default in the definition is used when the caller leaves out that argument. Required parameters come before parameters with defaults.",
-          "code": "def add_margin(value, margin=2):\n    return value + margin\n\nprint(add_margin(8))\nprint(add_margin(8, margin=5))"
+          "code": "def show_watch(watch=\"Dawn\"):\n    print(watch)\n\nshow_watch()         # Dawn\nshow_watch(\"Night\")  # Night\nshow_watch(\"\")       # An empty line"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The first call omits the argument and uses the default. The next supplies a replacement. The final call deliberately supplies empty text and prints an empty line. A default applies to an omitted argument, rather than replacing any value that looks empty. The same distinction applies when a numeric argument is zero."
         },
         {
           "heading": "Omitted is different from zero",
@@ -1195,7 +1255,7 @@
     },
     {
       "id": "py-fn-16-toolkit",
-      "version": 1,
+      "version": 2,
       "title": "Build a session calculation toolkit",
       "concepts": "Chapter project · functions working together",
       "xp": 30,
@@ -1212,26 +1272,30 @@
           "text": "Build three reusable functions, then a short console caller that combines them. You have already practiced every operation: multiplication, adding a default amount, cleaning text, and returning a formatted string."
         },
         {
+          "heading": "Read the example",
+          "text": "This project combines earlier skills. Each helper has a small contract stating its inputs and returned value. The outer console connects those contracts. Work out where a value is needed next before deciding whether it should be returned, stored, or printed."
+        },
+        {
           "heading": "Keep input at the edge",
           "text": "The functions receive values and return values. Only the outer program reads input and prints. That separation means the same helpers could later be used by a GUI or another program."
         },
         {
-          "heading": "Build and test one layer at a time",
-          "text": "Start with the work-total function, then the setup function, then the formatter. Finally connect them to input. Checks call each helper independently and also run the whole program. Numeric inputs are nonnegative integers; handling invalid text and negative values is deliberately outside this project."
+          "heading": "Checking a toolkit",
+          "text": "The checks call each helper independently and also run the whole console. Passing one sample from the console does not establish that the helpers work with other arguments. Use their individual contracts to reason about those cases."
         }
       ],
       "brief": "Define `work_minutes(length, count)` to return their product.",
       "requirements": [
         "Define `work_minutes(length, count)` to return their product.",
         "Define `with_setup(minutes, setup=5)` to return minutes plus setup. Callers may override setup, including zero.",
-        "Define `format_plan(name, minutes)` to strip surrounding whitespace from `name` and return NAME: TOTAL minutes. without printing. If the cleaned `name` is empty, use Learner (as in the demo).",
+        "Define `format_plan(name, minutes)` to strip surrounding whitespace from `name` and return NAME: TOTAL minutes. without printing. If the cleaned `name` is empty, use Cartographer (as in the demo).",
         "At the top level, read name, session length, and session count, in that order. Convert the two numeric inputs to integers.",
         "Use the helpers to calculate total work, add one default five-minute setup to the whole plan, format the message, and print it exactly once. Even zero sessions still includes setup.",
         "The three helper functions must not call `input()` or `print()`. Keep the numeric and string results reusable."
       ],
       "starter": "# 1. Define work_minutes.\n\n# 2. Define with_setup with its default.\n\n# 3. Define format_plan.\n\n# 4. Read the inputs, connect the helpers, and print the result.\n",
-      "example": "Input:\n  David  \n25\n3\n\nOutput:\nDavid: 80 minutes.",
-      "input": "  David  \n25\n3",
+      "example": "Input:\n  Rowan  \n25\n3\n\nOutput:\nRowan: 80 minutes.",
+      "input": "  Rowan  \n25\n3",
       "hints": [
         "Build the numerical helpers before the input section. Work time and setup time are two separate calculations.",
         "The formatter returns a string; the outer caller prints it. Clean the name before checking for an empty string.",
@@ -1242,11 +1306,11 @@
           "label": "Complete three-session plan",
           "public": true,
           "stdin": [
-            "  David  ",
+            "  Rowan  ",
             "25",
             "3"
           ],
-          "stdout": "David: 80 minutes.\n",
+          "stdout": "Rowan: 80 minutes.\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
@@ -1257,18 +1321,18 @@
             "20",
             "0"
           ],
-          "stdout": "Learner: 5 minutes.\n",
+          "stdout": "Cartographer: 5 minutes.\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
           "label": "Another plan",
           "public": false,
           "stdin": [
-            "Morgan",
+            "Mira",
             "7",
             "3"
           ],
-          "stdout": "Morgan: 26 minutes.\n",
+          "stdout": "Mira: 26 minutes.\n",
           "hint": "Trace the calls and the resulting output in order."
         },
         {
@@ -1352,7 +1416,7 @@
             0
           ],
           "kwargs": {},
-          "expected": "Learner: 0 minutes.",
+          "expected": "Cartographer: 0 minutes.",
           "call_stdout": "",
           "hint": "Check the function name, supplied arguments, returned value, and whether it should print anything.",
           "stdin": [
@@ -1363,7 +1427,7 @@
         }
       ],
       "reference": {
-        "code": "def work_minutes(length, count):\n    return length * count\n\ndef with_setup(minutes, setup=5):\n    return minutes + setup\n\ndef format_plan(name, minutes):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        clean_name = \"Learner\"\n    return f\"{clean_name}: {minutes} minutes.\"\n\nname = input()\nlength = int(input())\ncount = int(input())\nwork = work_minutes(length, count)\nplanned = with_setup(work)\nmessage = format_plan(name, planned)\nprint(message)\n",
+        "code": "def work_minutes(length, count):\n    return length * count\n\ndef with_setup(minutes, setup=5):\n    return minutes + setup\n\ndef format_plan(name, minutes):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        clean_name = \"Cartographer\"\n    return f\"{clean_name}: {minutes} minutes.\"\n\nname = input()\nlength = int(input())\ncount = int(input())\nwork = work_minutes(length, count)\nplanned = with_setup(work)\nmessage = format_plan(name, planned)\nprint(message)\n",
         "notes": [
           "Each helper has a small contract that can be checked independently. Input conversion and display stay in the outer program.",
           "Named intermediate results make the path easy to explain and debug. A shorter nested expression would also work, but is not automatically better.",

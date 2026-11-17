@@ -2,7 +2,7 @@
   "id": "python-numbers",
   "title": "Numbers and comparisons",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "badge": "Number Navigator",
   "missions": [
     {
@@ -22,7 +22,11 @@
         {
           "heading": "The idea",
           "text": "Start with a short application of familiar arithmetic and functions. There is no supplied function body to repair. Read the contract, decide what each quantity means, then write a solution. This is a checkpoint on prior material; it does not automatically skip or complete other missions. The `pass` statement is a placeholder that does nothing; it keeps an unfinished function valid Python. Until you replace it with useful behavior, the function returns `None`.",
-          "code": "def perimeter(width, height):\n    return 2 * (width + height)"
+          "code": "def perimeter(width, height):\n    return 2 * (width + height)\n\nprint(perimeter(3, 4))  # 14"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The map example computes a perimeter from two dimensions. Parentheses group the addition before the result is multiplied. Its purpose is to show how to express a quantity from inputs. Decide separately which costs in your supply job happen per item and which happen once."
         }
       ],
       "brief": "Create `job_quote(minutes_per_item, item_count, setup_minutes)`, returning the total minutes needed for a batch.",
@@ -131,7 +135,11 @@
         {
           "heading": "The idea",
           "text": "Multiplication and division bind more tightly than addition and subtraction. Parentheses express a group that must be evaluated together. The question is which quantities belong together, not how to force a sample answer.",
-          "code": "base = 10\nextra = 2\nprint(base + extra * 3)    # 16\nprint((base + extra) * 3)  # 36"
+          "code": "rations = 10\nextra = 2\nprint(rations + extra * 3)    # 16\nprint((rations + extra) * 3)  # 36"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Read the two expressions with the same inputs. In the first, only the extra amount is multiplied. In the second, the whole parenthesized group is multiplied. Both are valid Python, but they describe different charging rules."
         }
       ],
       "brief": "Create `batch_cost(item_cost, packing_cost, quantity, delivery_cost)`, returning the full cost in whole-number credits.",
@@ -232,6 +240,10 @@
           "heading": "The idea",
           "text": "`/` returns a quotient that can include a fraction. `//` returns the floored quotient. With non-negative integers, it counts complete groups. Negative floor division rounds down, not toward zero; negative inputs are outside this exercise.",
           "code": "print(17 / 4)   # 4.25\nprint(17 // 4)  # 4"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Seventeen supplies can fill four groups of four and leave one loose supply. Ordinary division keeps the fraction and floor division reports the complete groups. Which result is useful depends on what a fractional group would mean in the program."
         }
       ],
       "brief": "Create `complete_runs(available_minutes, run_minutes)`, returning how many whole runs fit in the available time.",
@@ -336,6 +348,10 @@
           "heading": "The idea",
           "text": "`%` gives the remainder after division. For non-negative whole amounts and a positive group size, the remainder is from zero up to one less than the group size. It answers a different question from the number of complete groups.",
           "code": "print(17 // 4)  # 4 complete groups\nprint(17 % 4)   # 1 left over"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The two operations answer separate packing questions. Floor division gives the count of complete groups. Remainder gives what cannot join one of those groups. The loose supply is not another complete group."
         }
       ],
       "brief": "Create `leftover_minutes(available_minutes, run_minutes)`, returning unused time after as many whole runs as possible.",
@@ -439,7 +455,11 @@
         {
           "heading": "The idea",
           "text": "Units give arithmetic its meaning. A conversion can split one quantity into larger whole units and a smaller remainder. Keep the original unit in mind when choosing divisors. An f-string can display more than one computed value.",
-          "code": "boxes = 4\nloose = 2\nprint(f\"{boxes} boxes, {loose} loose\")"
+          "code": "bundles = 4\nloose = 2\nprint(f\"{bundles} bundles, {loose} loose\")\n# 4 bundles, 2 loose"
+        },
+        {
+          "heading": "Read the example",
+          "text": "An f-string can insert more than one value, as the supply label above shows. The assignment asks you to work out the two quantities before formatting them. Keep track of which quantity is a whole larger unit and which remains in the smaller unit."
         }
       ],
       "brief": "Create `split_duration(total_seconds)`, returning a readable duration in whole minutes and remaining seconds.",
@@ -539,6 +559,10 @@
           "heading": "The idea",
           "text": "Text that looks numeric remains text until converted. `int` converts whole-number text; `float` converts decimal text. For example, `int(\"6\")` is a number, whereas `\"6\" * 2` repeats text. This exercise assumes valid whole-number text so conversion-error handling can wait.",
           "code": "length_text = \"9\"\nprint(length_text * 2)       # 99\nprint(int(length_text) * 2)  # 18"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Multiplying the original text by two repeats its characters. Converting first makes multiplication numeric. The two lines look similar in source, so compare their output carefully before choosing how to use the time fields."
         }
       ],
       "brief": "Create `elapsed_minutes(hours_text, minutes_text)`, returning the total whole minutes represented by two text inputs.",
@@ -642,7 +666,11 @@
         {
           "heading": "The idea",
           "text": "Use `/` when a fractional result is meaningful. Binary floating point cannot represent every decimal exactly. Display formatting chooses how a value appears; it does not make the underlying arithmetic exact. Inside an f-string, `:.2f` displays two digits after the decimal point.",
-          "code": "distance = 7\ntrips = 2\nprint(f\"Average distance: {distance / trips:.2f}\")  # Average distance: 3.50"
+          "code": "distance = 7\ntrips = 2\nprint(f\"Average distance: {distance / trips:.2f}\")\n# Average distance: 3.50"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The quotient above is 3.5. The formatting instruction displays it as 3.50, adding a second digit for a consistent report. Formatting changes the representation on screen, not the stored arithmetic result."
         }
       ],
       "brief": "Create `average_label(total_minutes, session_count)`, returning the average session duration as a short label.",
@@ -747,6 +775,10 @@
           "heading": "The idea",
           "text": "Comparisons produce Boolean values: `True` or `False`. `<` and `>` are strict; `<=` and `>=` include equality. `==` compares values and `!=` tests inequality. Assignment uses `=`. A comparison can be returned directly from a function; it does not require an `if` statement.",
           "code": "score = 12\nlimit = 12\nprint(score > limit)   # False\nprint(score >= limit)  # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "With equal values, strict greater-than gives `False` and greater-than-or-equal gives `True`. A comparison itself produces a Boolean, which a caller can store or return. Choose the operator that matches the rule for a tie."
         }
       ],
       "brief": "Create `is_new_record(score, previous_record)`, returning whether the score beats the previous record.",
@@ -851,6 +883,10 @@
           "heading": "The idea",
           "text": "A comparison can use a calculated quantity. Name that quantity when it clarifies the requirement. Equality at the boundary is often the difference between a correct test and an off-by-one error. Decide from the contract whether an exact fit succeeds.",
           "code": "loaded = 4\nextra_crates = 3\ncapacity = 7\nprint(loaded + extra_crates <= capacity)  # True"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The example adds existing crates and arrivals before comparing the sum with capacity. Exactly filling the cart succeeds under that rule. In your assignment you must determine the planned time first and choose the appropriate fit boundary."
         }
       ],
       "brief": "Create `fits_slot(length, count, setup, available)`, returning whether a whole planned batch fits in the available minutes.",
@@ -965,6 +1001,10 @@
           "heading": "The idea",
           "text": "A remainder is a numeric value that can itself be compared. Equality is written `==`; a single `=` is assignment and is not a substitute. This combines arithmetic with a comparison without requiring new branching syntax.",
           "code": "torches = 17\nbundle_size = 4\nprint(torches % bundle_size)       # 1\nprint(torches % bundle_size == 0)  # False"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The first print gives a numeric remainder. The next compares that remainder with zero and gives a Boolean. These results answer different questions, so pay attention to which type the caller expects."
         }
       ],
       "brief": "Create `fills_whole_packs(item_count, pack_size)`, returning whether there will be no partially filled pack.",
@@ -1069,6 +1109,10 @@
           "heading": "The idea",
           "text": "A plausible whole-number sample can hide a calculation bug. Choose inputs for which the competing interpretations differ. In particular, rounding away a fractional unit too early changes every calculation after it.",
           "code": "print(8 // 2)  # 4\nprint(8 / 2)   # 4.0\nprint(9 // 2)  # 4\nprint(9 / 2)   # 4.5"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Both operators look convincing when 8 is divided by 2. Dividing 9 by 2 reveals the difference. A useful diagnostic input is one where the competing interpretations produce different answers."
         }
       ],
       "brief": "Repair `hours_used(total_minutes)`, returning the duration in hours while preserving fractional hours.",
@@ -1168,6 +1212,10 @@
           "heading": "The idea",
           "text": "A report can present both a calculation and a decision. Keep the units consistent, preserve partial larger units as remainders, and make the fit boundary explicit. All necessary tools have appeared in this chapter; choose your own structure.",
           "code": "def parcel_label(weight, limit):\n    allowed = weight <= limit\n    return f\"Allowed: {allowed}\""
+        },
+        {
+          "heading": "Read the example",
+          "text": "A small report can combine a calculated value and a Boolean decision. The label example shows the formatting mechanism only. You still need to decide how to calculate the expedition's units and whether its time fits."
         }
       ],
       "brief": "Build `session_report(length, count, setup, available)`, returning one readable report for a planned session batch.",

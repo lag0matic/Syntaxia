@@ -2,7 +2,7 @@
   "id": "python-scope",
   "title": "Scope, tracing and debugging",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "badge": "Value Detective",
   "missions": [
     {
@@ -23,6 +23,10 @@
           "heading": "A call lends a value to a local name",
           "text": "At a call, the argument supplies the parameter value. An assignment to that parameter inside the function does not reassign the caller's integer variable. Before Run, predict all three output lines in the starter.",
           "code": "def with_bonus(points):\n    points = points + 2\n    return points\n\nscore = 7\nresult = with_bonus(score)\nprint(result)\nprint(score)"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The caller's score begins at 7. The helper initially receives that number under a local parameter name, then calculates 9. Returning 9 gives the caller a new result while its original integer variable still refers to 7."
         },
         {
           "heading": "Keep a tiny trace",
@@ -100,6 +104,10 @@
           "heading": "Each call has its own workspace",
           "text": "A variable assigned inside a function is local to that call. Two functions can use the same local name without overwriting each other. This makes it possible to understand one function at a time.",
           "code": "def double(value):\n    result = value * 2\n    return result\n\ndef plus_three(value):\n    result = value + 3\n    return result\n\nprint(double(4))\nprint(plus_three(4))"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Each call has its own local names. A result calculated during the first call is not waiting around for the second helper to read. Follow one call from its arguments to its return before tracing the next call."
         },
         {
           "heading": "Trace repeated calls",
@@ -191,6 +199,10 @@
           "code": "def label_length(text):\n    length = len(text)\n    return length\n\nsize = label_length(\"Lantern\")\nprint(size)\n# print(length) would fail here: length is local."
         },
         {
+          "heading": "Read the example",
+          "text": "The helper owns its local length name. Returning the number makes the number available at the call site, without making the local name visible there. The caller needs its own name if it wants to keep that number."
+        },
+        {
           "heading": "A useful failure",
           "text": "Run the starter once and read the error. The helper successfully returns, but the outer `print` tries to use its local name. Repair the outer code by capturing the returned value. No `global` declaration is needed."
         }
@@ -271,6 +283,10 @@
           "heading": "Reading outside is possible",
           "text": "Python can read a name from the surrounding module when it is not a local name. That can hide a dependency: a helper appears to accept one value, but secretly calculates with another.",
           "code": "outside = 99\n\ndef triple(number):\n    return number * 3\n\nprint(triple(4))  # Uses the argument, not outside."
+        },
+        {
+          "heading": "Read the example",
+          "text": "Compare the argument supplied by the call with the outside variable. The helper should calculate from the value its contract asks the caller to supply. Otherwise a change elsewhere in the program could silently change the result of an apparently identical call."
         },
         {
           "heading": "Different inputs expose the bug",
@@ -362,6 +378,10 @@
           "heading": "Follow one value through stages",
           "text": "A call chain is a sequence of small transformations. Write an intermediate value beside each step before running. The function name tells you the action; its return tells you what travels to the next stage.",
           "code": "def twice(value):\n    return value * 2\n\ndef add_one(value):\n    return value + 1\n\ndef prepare(value):\n    doubled = twice(value)\n    adjusted = add_one(doubled)\n    return adjusted"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Trace the sample with a starting value of 4. Doubling produces 8, then the next helper produces 9. The intermediate name lets you inspect the handoff between those stages. Passing the original 4 again would skip the first transformation."
         },
         {
           "heading": "Do not restart the journey",
@@ -456,6 +476,10 @@
           "code": "def add_fee(amount):\n    return amuont + 2\n\nprint(add_fee(6))\n# NameError: name 'amuont' is not defined"
         },
         {
+          "heading": "Read the example",
+          "text": "The final line tells you which error occurred. The preceding application frame points to the expression that could not run. Tracebacks can include the caller as well, so use the failing frame to distinguish where the call began from where it broke."
+        },
+        {
           "heading": "Repair the cause",
           "text": "Run the starter to see the actual traceback. The call site tells you which helper ran, while the deeper application frame shows the misspelled name. Fix the spelling rather than adding a new outside variable. Line numbers vary as you edit."
         }
@@ -548,6 +572,10 @@
           "text": "A logic bug can produce a perfectly valid number that breaks the requirement. Compare the intended stages with the actual stages. Start with the first mismatch, because later values may simply inherit the earlier mistake."
         },
         {
+          "heading": "Read the example",
+          "text": "A valid integer can still be the wrong value. Write the intended result beside each stage and compare from the beginning. When the first stage is wrong, later calculations may simply be doing the right work on a bad input."
+        },
+        {
           "heading": "Trace before editing",
           "text": "This session planner should multiply length by count and add one setup afterward. For length 10, count 3, setup 4, the expected trace is `work=30`, `planned=34`. The starter instead produces `work=14`, `planned=44`. Which operation first disagrees? Repair the responsibilities instead of adjusting the final `print`."
         }
@@ -637,7 +665,7 @@
     },
     {
       "id": "py-scope-08-toolkit",
-      "version": 1,
+      "version": 2,
       "title": "Repair the planning desk",
       "concepts": "Chapter boss · scope · calls · diagnosis",
       "xp": 30,
@@ -654,6 +682,10 @@
           "text": "This boss combines the same names, calls and returned values you have practiced. The intended flow is input -`>` repeated work -`>` setup -`>` label -`>` output. Read each helper contract below, then trace the supplied inputs before fixing code."
         },
         {
+          "heading": "Read the example",
+          "text": "Separate runtime errors, which stop the program, from logic errors, which can produce a plausible report. The helper contracts give you the expected handoffs. Temporary prints can reveal those handoffs, and should be removed before checking the final output contract."
+        },
+        {
           "heading": "Debug in small steps",
           "text": "Run first, read the error and repair one cause at a time. After runtime errors are gone, compare intermediate values with the contracts to find logic bugs. Before submitting, remove temporary debug prints. No new exception handling or collection techniques are required."
         },
@@ -666,13 +698,13 @@
       "requirements": [
         "Repair the supplied toolkit so it reads name, whole-number `length`, count, and setup in that order, without input prompts.",
         "`work_minutes(length, count)` returns `length * count`. `plan_minutes(length, count, setup)` uses that helper and adds setup once.",
-        "`format_plan(name, minutes)` strips the name, uses Learner when the cleaned `name` is empty, and returns `NAME: MINUTES minutes.`",
+        "`format_plan(name, minutes)` strips the name, uses Cartographer when the cleaned `name` is empty, and returns `NAME: MINUTES minutes.`",
         "Keep calculation and formatting inside the existing helpers, and print only the returned message at the outer level. Helpers must not print.",
         "Inputs are valid integers, length/`count` are positive, and `setup` is zero or positive. Numeric validation is not part of this mission."
       ],
-      "starter": "def work_minutes(length, count):\n    return length + count\n\ndef plan_minutes(length, count, setup):\n    work = work_minutes(length, setup)\n    planned = work + setup\n    return work\n\ndef format_plan(name, minutes):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        clean_name = \"Learner\"\n    return f\"{name}: {minutes} minutes.\"\n\nname = input()\nlength = int(input())\ncount = int(input())\nsetup = int(input())\nplan_minutes(length, count, setup)\nmessage = format_plan(name, planned)\nprint(message)\n",
-      "example": "Input: \"  David  \", then 15, 3, 5\nOutput: David: 50 minutes.",
-      "input": "  David  \n15\n3\n5",
+      "starter": "def work_minutes(length, count):\n    return length + count\n\ndef plan_minutes(length, count, setup):\n    work = work_minutes(length, setup)\n    planned = work + setup\n    return work\n\ndef format_plan(name, minutes):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        clean_name = \"Cartographer\"\n    return f\"{name}: {minutes} minutes.\"\n\nname = input()\nlength = int(input())\ncount = int(input())\nsetup = int(input())\nplan_minutes(length, count, setup)\nmessage = format_plan(name, planned)\nprint(message)\n",
+      "example": "Input: \"  Rowan  \", then 15, 3, 5\nOutput: Rowan: 50 minutes.",
+      "input": "  Rowan  \n15\n3\n5",
       "hints": [
         "Start with the runtime error: does the outer code capture the planner's returned value?",
         "Trace the planner's call arguments, calculation, and return separately. Are you returning its final stage?",
@@ -683,12 +715,12 @@
           "label": "Program output",
           "public": true,
           "stdin": [
-            "  David  ",
+            "  Rowan  ",
             "15",
             "3",
             "5"
           ],
-          "stdout": "David: 50 minutes.",
+          "stdout": "Rowan: 50 minutes.",
           "hint": "Compare the first differing line, then trace where that value was created."
         },
         {
@@ -700,7 +732,7 @@
             "2",
             "0"
           ],
-          "stdout": "Learner: 14 minutes.",
+          "stdout": "Cartographer: 14 minutes.",
           "hint": "Compare the first differing line, then trace where that value was created."
         },
         {
@@ -760,7 +792,7 @@
             "   ",
             12
           ],
-          "expected": "Learner: 12 minutes.",
+          "expected": "Cartographer: 12 minutes.",
           "call_stdout": "",
           "stdin": [
             "Test",
@@ -774,10 +806,10 @@
           "public": false,
           "function": "format_plan",
           "args": [
-            "  Radio  ",
+            "  Lantern  ",
             18
           ],
-          "expected": "Radio: 18 minutes.",
+          "expected": "Lantern: 18 minutes.",
           "call_stdout": "",
           "stdin": [
             "Test",
@@ -788,7 +820,7 @@
         }
       ],
       "reference": {
-        "code": "def work_minutes(length, count):\n    return length * count\n\ndef plan_minutes(length, count, setup):\n    work = work_minutes(length, count)\n    planned = work + setup\n    return planned\n\ndef format_plan(name, minutes):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        clean_name = \"Learner\"\n    return f\"{clean_name}: {minutes} minutes.\"\n\nname = input()\nlength = int(input())\ncount = int(input())\nsetup = int(input())\nplanned = plan_minutes(length, count, setup)\nmessage = format_plan(name, planned)\nprint(message)\n",
+        "code": "def work_minutes(length, count):\n    return length * count\n\ndef plan_minutes(length, count, setup):\n    work = work_minutes(length, count)\n    planned = work + setup\n    return planned\n\ndef format_plan(name, minutes):\n    clean_name = name.strip()\n    if clean_name == \"\":\n        clean_name = \"Cartographer\"\n    return f\"{clean_name}: {minutes} minutes.\"\n\nname = input()\nlength = int(input())\ncount = int(input())\nsetup = int(input())\nplanned = plan_minutes(length, count, setup)\nmessage = format_plan(name, planned)\nprint(message)\n",
         "notes": [
           "Local calculations travel back through return, and the outer program stores the result before formatting it.",
           "The helpers have explicit inputs and separate responsibilities, making it possible to test each stage.",

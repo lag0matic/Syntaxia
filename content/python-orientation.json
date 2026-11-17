@@ -3,7 +3,7 @@
   "title": "Start here",
   "orientation": true,
   "language": "python",
-  "version": 1,
+  "version": 2,
   "badge": "First Page",
   "missions": [
     {
@@ -23,6 +23,10 @@
           "heading": "A program is a set of instructions",
           "text": "Python reads your instructions and carries them out. In this example, `print()` displays a value. Text in quotes, such as `\"The archive gate is open.\"`, is a string. The quotes tell Python where the text begins and ends; they do not appear in the output. A line that starts with `#` is a comment for the reader.",
           "code": "# This is a comment.\nprint(\"The archive gate is open.\")"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Read the first line as a note to yourself and the next line as an instruction to Python. Running the program displays the text inside the quotes. Changing that text changes the message. The quotes and parentheses are part of the instruction, so they stay around it."
         },
         {
           "heading": "Try the editor",

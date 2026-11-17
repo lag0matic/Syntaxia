@@ -3,11 +3,11 @@
   "title": "Dictionaries and records",
   "badge": "Record Keeper",
   "language": "python",
-  "version": 1,
+  "version": 2,
   "missions": [
     {
       "id": "py-dictionaries-01-record",
-      "version": 1,
+      "version": 2,
       "title": "Create a named record",
       "xp": 10,
       "prerequisites": [
@@ -22,7 +22,11 @@
         {
           "heading": "The idea",
           "text": "A dictionary maps keys to values. A literal uses braces and `key: value` pairs. Reading `record[\"name\"]` retrieves the value under that key, not a numeric position. These first records use string keys.",
-          "code": "record = {\"label\": \"Lantern\", \"count\": 2}\nprint(record[\"label\"])  # Lantern"
+          "code": "record = {\"label\": \"Lantern\", \"count\": 2}\nprint(record[\"label\"])  # Lantern\nprint(record[\"count\"])  # 2"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A dictionary literal gives every value a key. The example uses a label and a count to describe an object. Required lookup reads the value under the requested key. Your helper must construct its own record from the caller's values."
         }
       ],
       "brief": "Return an expedition tool record with the supplied name and category.",
@@ -30,9 +34,9 @@
         "name and `category` are strings. Return a dictionary with exactly the keys `\"name\"` and `\"category\"`, holding the supplied values unchanged.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def make_device(name, category):\n    pass\n\nprint(make_device('Radio', 'Comms'))\n",
+      "starter": "def make_device(name, category):\n    pass\n\nprint(make_device('Lantern', 'Light'))\n",
       "input": "",
-      "example": "make_device('Radio', 'Comms') -> {'name': 'Radio', 'category': 'Comms'}\nmake_device('', 'Other') -> {'name': '', 'category': 'Other'}",
+      "example": "make_device('Lantern', 'Light') -> {'name': 'Lantern', 'category': 'Light'}\nmake_device('', 'Other') -> {'name': '', 'category': 'Other'}",
       "hints": [
         "Keys describe what a value means.",
         "The required field names are literal strings, not variable names.",
@@ -42,12 +46,12 @@
         {
           "function": "make_device",
           "args": [
-            "Radio",
-            "Comms"
+            "Lantern",
+            "Light"
           ],
           "expected": {
-            "name": "Radio",
-            "category": "Comms"
+            "name": "Lantern",
+            "category": "Light"
           },
           "public": true,
           "label": "make_device example 1",
@@ -72,11 +76,11 @@
         {
           "function": "make_device",
           "args": [
-            " Printer ",
+            " Winch ",
             "Tools"
           ],
           "expected": {
-            "name": " Printer ",
+            "name": " Winch ",
             "category": "Tools"
           },
           "public": false,
@@ -86,7 +90,7 @@
         }
       ],
       "reference": {
-        "code": "def make_device(name, category):\n    return {\"name\": name, \"category\": category}\n\nprint(make_device('Radio', 'Comms'))\n",
+        "code": "def make_device(name, category):\n    return {\"name\": name, \"category\": category}\n\nprint(make_device('Lantern', 'Light'))\n",
         "notes": [
           "Named fields make the record meaningful without remembering positional indexes.",
           "Preserving input text is part of this contract; normalization should be deliberate rather than automatic."
@@ -96,7 +100,7 @@
     },
     {
       "id": "py-dictionaries-02-get",
-      "version": 1,
+      "version": 2,
       "title": "Look up missing stock",
       "xp": 10,
       "prerequisites": [
@@ -112,6 +116,10 @@
           "heading": "The idea",
           "text": "`dict.get(key, default)` returns a stored value when the key exists, otherwise the default. It does not insert the default into the dictionary. With no explicit default, it returns `None` for missing keys.",
           "code": "stock = {\"chalk\": 0}\nprint(stock.get(\"chalk\", 5))  # 0\nprint(stock.get(\"rope\", 5))   # 5"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The stored zero is returned as zero. The fallback is used only for the absent key, and it is not inserted into the dictionary. Your stock lookup supplies the fallback required by its own contract."
         }
       ],
       "brief": "Return the stock quantity for name, using zero when that `name` is absent.",
@@ -119,9 +127,9 @@
         "`stock` is a dictionary of string names to non-negative integer quantities; `name` is a string. Preserve the dictionary, including when a lookup misses.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def stock_of(stock, name):\n    pass\n\nprint(stock_of({'Cable': 3}, 'Cable'))\n",
+      "starter": "def stock_of(stock, name):\n    pass\n\nprint(stock_of({'Rope': 3}, 'Rope'))\n",
       "input": "",
-      "example": "stock_of({'Cable': 3}, 'Cable') -> 3\nstock_of({}, 'Cable') -> 0",
+      "example": "stock_of({'Rope': 3}, 'Rope') -> 3\nstock_of({}, 'Rope') -> 0",
       "hints": [
         "Does the lookup have a sensible answer when no record exists?",
         "Returning a fallback should not create a stock entry.",
@@ -132,9 +140,9 @@
           "function": "stock_of",
           "args": [
             {
-              "Cable": 3
+              "Rope": 3
             },
-            "Cable"
+            "Rope"
           ],
           "expected": 3,
           "public": true,
@@ -147,7 +155,7 @@
           "function": "stock_of",
           "args": [
             {},
-            "Cable"
+            "Rope"
           ],
           "expected": 0,
           "public": true,
@@ -160,9 +168,9 @@
           "function": "stock_of",
           "args": [
             {
-              "Cable": 0
+              "Rope": 0
             },
-            "Cable"
+            "Rope"
           ],
           "expected": 0,
           "public": false,
@@ -175,9 +183,9 @@
           "function": "stock_of",
           "args": [
             {
-              "Radio": 2
+              "Lantern": 2
             },
-            "Cable"
+            "Rope"
           ],
           "expected": 0,
           "public": false,
@@ -188,7 +196,7 @@
         }
       ],
       "reference": {
-        "code": "def stock_of(stock, name):\n    return stock.get(name, 0)\n\nprint(stock_of({'Cable': 3}, 'Cable'))\n",
+        "code": "def stock_of(stock, name):\n    return stock.get(name, 0)\n\nprint(stock_of({'Rope': 3}, 'Rope'))\n",
         "notes": [
           "The default handles only absence; an existing zero remains zero.",
           "Membership followed by bracket lookup is another clear implementation."
@@ -213,7 +221,11 @@
         {
           "heading": "The idea",
           "text": "Assignment to `dictionary[key]` adds or replaces that key's value in place. Existing unrelated keys remain. Like list mutation, the caller sees the changed object.",
-          "code": "record = {\"status\": \"old\", \"name\": \"A\"}\nrecord[\"status\"] = \"new\"\nrecord[\"location\"] = \"Base camp\""
+          "code": "gate = {\"status\": \"sealed\", \"name\": \"North\"}\ngate[\"status\"] = \"open\"\nprint(gate)  # {'status': 'open', 'name': 'North'}\ngate[\"location\"] = \"Gallery\"\nprint(gate[\"location\"])  # Gallery"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Assignment to one key replaces its previous value, and assignment to a new key adds a new entry. Reading the dictionary afterward shows both effects. The other existing keys retain their values."
         }
       ],
       "brief": "Store quantity under name in the supplied stock dictionary.",
@@ -322,7 +334,11 @@
         {
           "heading": "The idea",
           "text": "`key in dictionary` checks whether the key exists. It does not check the stored value's truth value. A field can be present with `None`, `0`, `False` or empty text.",
-          "code": "record = {\"port\": None}\nprint(\"port\" in record)  # True\nprint(\"name\" in record)  # False"
+          "code": "record = {\"location\": None, \"charges\": 0}\nprint(\"location\" in record)  # True\nprint(\"charges\" in record)   # True\nprint(\"owner\" in record)     # False"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A present key can contain `None` or zero. Looking up its truth value would answer whether the value is truthy. Membership in the dictionary instead answers whether the key exists at all."
         }
       ],
       "brief": "Return whether `record` contains field as a key.",
@@ -330,9 +346,9 @@
         "`record` is a dictionary with string keys and `field` is a string. A present key counts regardless of its value. Do not modify `record`. Return a Boolean.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def has_field(record, field):\n    pass\n\nprint(has_field({'port': None}, 'port'))\n",
+      "starter": "def has_field(record, field):\n    pass\n\nprint(has_field({'charges': None}, 'charges'))\n",
       "input": "",
-      "example": "has_field({'port': None}, 'port') -> True\nhas_field({}, 'port') -> False",
+      "example": "has_field({'charges': None}, 'charges') -> True\nhas_field({}, 'charges') -> False",
       "hints": [
         "The question concerns the key, not whether its value looks useful.",
         "A get result of `None` can mean two different things.",
@@ -414,7 +430,7 @@
         }
       ],
       "reference": {
-        "code": "def has_field(record, field):\n    return field in record\n\nprint(has_field({'port': None}, 'port'))\n",
+        "code": "def has_field(record, field):\n    return field in record\n\nprint(has_field({'charges': None}, 'charges'))\n",
         "notes": [
           "Presence and value are different properties.",
           "Testing `record.get(field)` would confuse absent fields with false-like stored values."
@@ -439,7 +455,11 @@
         {
           "heading": "The idea",
           "text": "Iterating a dictionary directly gives keys. `values()` supplies its values. Use the view that matches the information needed; a total does not need the associated names.",
-          "code": "scores = {\"A\": 4, \"B\": 7}\nfor score in scores.values():\n    print(score)"
+          "code": "supplies = {\"Oil\": 4, \"Chalk\": 7}\nfor name in supplies:\n    print(name, supplies[name])\n# Oil 4\n# Chalk 7\n\nfor quantity in supplies.values():\n    print(quantity)\n# 4\n# 7"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A normal dictionary loop supplies keys, so square-bracket lookup is needed to read their values. The values view supplies the values directly. The example prints values. Your helper must decide how to combine them and return one result."
         }
       ],
       "brief": "Return the total number of supply units in `stock`.",
@@ -510,7 +530,7 @@
     },
     {
       "id": "py-dictionaries-06-items",
-      "version": 1,
+      "version": 2,
       "title": "Find low-stock names",
       "xp": 10,
       "prerequisites": [
@@ -525,7 +545,11 @@
         {
           "heading": "The idea",
           "text": "`items()` supplies key/value pairs. A loop can unpack each pair into two names, like `enumerate`. Dictionaries preserve insertion order, so iteration can return names in that order.",
-          "code": "supplies = {\"Oil\": 8, \"Chalk\": 3}\nfor name, quantity in supplies.items():\n    print(name, quantity)"
+          "code": "supplies = {\"Oil\": 8, \"Chalk\": 3}\nfor name, quantity in supplies.items():\n    print(f\"{name}: {quantity}\")\n# Oil: 8\n# Chalk: 3"
+        },
+        {
+          "heading": "Read the example",
+          "text": "Each visit to items produces one key and its associated value. Unpacking binds those two parts to separate names. The example displays each pair, leaving you to decide how to select names according to their quantities."
         }
       ],
       "brief": "Return the supply names with stock strictly below the restock threshold.",
@@ -533,9 +557,9 @@
         "`stock` maps strings to non-negative integers; `threshold` is a non-negative integer. Return a list of qualifying names in dictionary insertion order, without changing stock. Equality does not qualify.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def low_stock(stock, threshold):\n    pass\n\nprint(low_stock({'Cable': 2, 'Radio': 5, 'Adapter': 0}, 3))\n",
+      "starter": "def low_stock(stock, threshold):\n    pass\n\nprint(low_stock({'Rope': 2, 'Lantern': 5, 'Flint': 0}, 3))\n",
       "input": "",
-      "example": "low_stock({'Cable': 2, 'Radio': 5, 'Adapter': 0}, 3) -> ['Cable', 'Adapter']\nlow_stock({}, 3) -> []",
+      "example": "low_stock({'Rope': 2, 'Lantern': 5, 'Flint': 0}, 3) -> ['Rope', 'Flint']\nlow_stock({}, 3) -> []",
       "hints": [
         "You need a value for the decision and a key for the output.",
         "items supplies both at once.",
@@ -546,15 +570,15 @@
           "function": "low_stock",
           "args": [
             {
-              "Cable": 2,
-              "Radio": 5,
-              "Adapter": 0
+              "Rope": 2,
+              "Lantern": 5,
+              "Flint": 0
             },
             3
           ],
           "expected": [
-            "Cable",
-            "Adapter"
+            "Rope",
+            "Flint"
           ],
           "public": true,
           "label": "low_stock example 1",
@@ -610,7 +634,7 @@
         }
       ],
       "reference": {
-        "code": "def low_stock(stock, threshold):\n    names = []\n    for name, quantity in stock.items():\n        if quantity < threshold:\n            names.append(name)\n    return names\n\nprint(low_stock({'Cable': 2, 'Radio': 5, 'Adapter': 0}, 3))\n",
+        "code": "def low_stock(stock, threshold):\n    names = []\n    for name, quantity in stock.items():\n        if quantity < threshold:\n            names.append(name)\n    return names\n\nprint(low_stock({'Rope': 2, 'Lantern': 5, 'Flint': 0}, 3))\n",
         "notes": [
           "Unpacking keeps the key/value relationship visible.",
           "Iterating keys and looking up each quantity is also valid."
@@ -635,7 +659,11 @@
         {
           "heading": "The idea",
           "text": "A dictionary can accumulate a separate count for each distinct key. The first occurrence needs an initial count; later occurrences update it. This is the same accumulator idea applied per key.",
-          "code": "counts = {}\ncounts[\"A\"] = counts.get(\"A\", 0) + 1\ncounts[\"A\"] = counts.get(\"A\", 0) + 1\nprint(counts)  # {'A': 2}"
+          "code": "supplies = {}\nprevious = supplies.get(\"arrows\", 0)\nsupplies[\"arrows\"] = previous + 3\nprint(supplies)  # {'arrows': 3}\n\nprevious = supplies.get(\"arrows\", 0)\nsupplies[\"arrows\"] = previous + 2\nprint(supplies)  # {'arrows': 5}"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The lookup above retrieves the current count for one supply, using zero if it has no entry yet. Adding three updates that one count. A later addition starts from the stored value. Your word tally must decide how to apply this idea across several distinct keys."
         }
       ],
       "brief": "Return a frequency dictionary for the supplied words.",
@@ -748,7 +776,11 @@
         {
           "heading": "The idea",
           "text": "A list of records separates order from named fields. A loop visits each dictionary, then key lookup reads the field needed for a decision. An early return naturally selects the first match.",
-          "code": "records = [{\"label\": \"A\", \"score\": 3}, {\"label\": \"B\", \"score\": 5}]\nfor record in records:\n    print(record[\"label\"])"
+          "code": "records = [{\"label\": \"Lantern\", \"charges\": 3}, {\"label\": \"Ward\", \"charges\": 5}]\nfor record in records:\n    print(record[\"label\"])\n# Lantern\n# Ward"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A loop over the outer list supplies a whole record each time. A lookup then reads one field from that record. The example displays labels. Your search must decide which record matches and what to return if none does."
         }
       ],
       "brief": "Return the first tool record whose name equals `name`, or `None` when absent.",
@@ -757,9 +789,9 @@
         "Matching is case-sensitive. Preserve the input list and every record. Return the first match if names repeat. A copied matching record is also acceptable.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def find_device(records, name):\n    pass\n\nprint(find_device([{'name': 'A', 'port': 1}, {'name': 'B', 'port': 2}], 'B'))\n",
+      "starter": "def find_device(records, name):\n    pass\n\nprint(find_device([{'name': 'A', 'charges': 1}, {'name': 'B', 'charges': 2}], 'B'))\n",
       "input": "",
-      "example": "find_device([{'name': 'A', 'port': 1}, {'name': 'B', 'port': 2}], 'B') -> {'name': 'B', 'port': 2}\nfind_device([], 'A') -> None",
+      "example": "find_device([{'name': 'A', 'charges': 1}, {'name': 'B', 'charges': 2}], 'B') -> {'name': 'B', 'charges': 2}\nfind_device([], 'A') -> None",
       "hints": [
         "Inspect one record at a time.",
         "Return the whole matching record, not only its name.",
@@ -848,7 +880,7 @@
         }
       ],
       "reference": {
-        "code": "def find_device(records, name):\n    for record in records:\n        if record[\"name\"] == name:\n            return record\n    return None\n\nprint(find_device([{'name': 'A', 'port': 1}, {'name': 'B', 'port': 2}], 'B'))\n",
+        "code": "def find_device(records, name):\n    for record in records:\n        if record[\"name\"] == name:\n            return record\n    return None\n\nprint(find_device([{'name': 'A', 'charges': 1}, {'name': 'B', 'charges': 2}], 'B'))\n",
         "notes": [
           "Returning inside the matching branch implements first-match behavior.",
           "The returned record may share the original object; callers should copy before editing if they need isolation."
@@ -858,7 +890,7 @@
     },
     {
       "id": "py-dictionaries-09-remove",
-      "version": 1,
+      "version": 2,
       "title": "Remove an optional device",
       "xp": 10,
       "prerequisites": [
@@ -873,7 +905,11 @@
         {
           "heading": "The idea",
           "text": "`dict.pop(key, default)` removes a present key and returns its old value. When the key is absent it returns the default without changing anything. Unlike `list.pop`, its argument identifies a key rather than an index.",
-          "code": "settings = {\"mode\": \"quiet\"}\nold = settings.pop(\"mode\", None)\nprint(old, settings)  # quiet {}"
+          "code": "gates = {\"north\": \"sealed\", \"south\": \"open\"}\nold = gates.pop(\"north\", \"unknown\")\nprint(old)    # sealed\nprint(gates)  # {'south': 'open'}\nprint(gates.pop(\"west\", \"unknown\"))  # unknown"
+        },
+        {
+          "heading": "Read the example",
+          "text": "The key identifies which entry pop should remove. Its returned value is the value that entry held before removal. A supplied default makes an absent key a defined result. Your helper must choose the default specified for its registry."
         }
       ],
       "brief": "Remove the checked-out tool named `name` from `devices` and return its stored location, or `None` if absent.",
@@ -881,9 +917,9 @@
         "`devices` maps string device names to string locations. Change only the requested entry; keep other entries. Return an empty string if that was the stored location.",
         "The helper prints nothing. Checks verify the remaining mapping as well as the returned value."
       ],
-      "starter": "def remove_device(devices, name):\n    pass\n\nsample = {'A': 'Desk', 'B': 'Shelf'}\nresult = remove_device(sample, 'A')\nprint(result)\nprint(sample)\n",
+      "starter": "def remove_device(devices, name):\n    pass\n\nsample = {'A': 'Camp', 'B': 'Rack'}\nresult = remove_device(sample, 'A')\nprint(result)\nprint(sample)\n",
       "input": "",
-      "example": "remove_device({'A': 'Desk', 'B': 'Shelf'}, 'A') -> 'Desk'; arguments afterward: [{'B': 'Shelf'}, 'A']\nremove_device({}, 'A') -> None; arguments afterward: [{}, 'A']",
+      "example": "remove_device({'A': 'Camp', 'B': 'Rack'}, 'A') -> 'Camp'; arguments afterward: [{'B': 'Rack'}, 'A']\nremove_device({}, 'A') -> None; arguments afterward: [{}, 'A']",
       "hints": [
         "Removing and returning a stored value is one dictionary operation.",
         "The missing-key fallback avoids a `KeyError`.",
@@ -894,19 +930,19 @@
           "function": "remove_device",
           "args": [
             {
-              "A": "Desk",
-              "B": "Shelf"
+              "A": "Camp",
+              "B": "Rack"
             },
             "A"
           ],
-          "expected": "Desk",
+          "expected": "Camp",
           "public": true,
           "label": "remove_device example 1",
           "call_stdout": "",
           "hint": "Compare the result with the visible contract, especially the boundary or empty-input rule.",
           "args_after": [
             {
-              "B": "Shelf"
+              "B": "Rack"
             },
             "A"
           ]
@@ -949,7 +985,7 @@
           "function": "remove_device",
           "args": [
             {
-              "B": "Shelf"
+              "B": "Rack"
             },
             "A"
           ],
@@ -960,14 +996,14 @@
           "hint": "Compare the result with the visible contract, especially the boundary or empty-input rule.",
           "args_after": [
             {
-              "B": "Shelf"
+              "B": "Rack"
             },
             "A"
           ]
         }
       ],
       "reference": {
-        "code": "def remove_device(devices, name):\n    return devices.pop(name, None)\n\nsample = {'A': 'Desk', 'B': 'Shelf'}\nresult = remove_device(sample, 'A')\nprint(result)\nprint(sample)\n",
+        "code": "def remove_device(devices, name):\n    return devices.pop(name, None)\n\nsample = {'A': 'Camp', 'B': 'Rack'}\nresult = remove_device(sample, 'A')\nprint(result)\nprint(sample)\n",
         "notes": [
           "pop matches both the mutation and return contract.",
           "Without a default, a missing key would raise `KeyError`."
@@ -977,7 +1013,7 @@
     },
     {
       "id": "py-dictionaries-10-boss",
-      "version": 1,
+      "version": 2,
       "title": "Build an inventory summary",
       "xp": 30,
       "prerequisites": [
@@ -992,7 +1028,11 @@
         {
           "heading": "The idea",
           "text": "A small inventory combines the collection techniques you have practiced: named fields, record filtering and totals. A report dictionary lets other code choose how to display the result later.",
-          "code": "summary = {\"count\": 2, \"labels\": [\"A\", \"B\"]}\nprint(summary[\"count\"])\nprint(summary[\"labels\"][0])"
+          "code": "summary = {\"count\": 2, \"labels\": [\"Lantern\", \"Rope\"]}\nprint(summary[\"count\"])      # 2\nprint(summary[\"labels\"][0])  # Lantern"
+        },
+        {
+          "heading": "Read the example",
+          "text": "A report dictionary can store different kinds of values under different keys. The example shows how a later caller reads a number and a list from a completed report. You still have to construct the requested report from the source records."
         }
       ],
       "brief": "Summarize the expedition supply records in one category.",
@@ -1002,9 +1042,9 @@
         "No matches means `{\"items\": 0, \"units\": 0, \"names\": []}`. Do not change any input record or the original list.",
         "Return the result without printing or reading input inside the helper."
       ],
-      "starter": "def inventory_summary(records, category):\n    pass\n\nprint(inventory_summary([{'name': 'Cable', 'category': 'Comms', 'quantity': 3}, {'name': 'Pen', 'category': 'Desk', 'quantity': 2}, {'name': 'Radio', 'category': 'Comms', 'quantity': 1}], 'Comms'))\n",
+      "starter": "def inventory_summary(records, category):\n    pass\n\nprint(inventory_summary([{'name': 'Rope', 'category': 'Light', 'quantity': 3}, {'name': 'Pen', 'category': 'Camp', 'quantity': 2}, {'name': 'Lantern', 'category': 'Light', 'quantity': 1}], 'Light'))\n",
       "input": "",
-      "example": "inventory_summary([{'name': 'Cable', 'category': 'Comms', 'quantity': 3}, {'name': 'Pen', 'category': 'Desk', 'quantity': 2}, {'name': 'Radio', 'category': 'Comms', 'quantity': 1}], 'Comms') -> {'items': 2, 'units': 4, 'names': ['Cable', 'Radio']}\ninventory_summary([], 'Comms') -> {'items': 0, 'units': 0, 'names': []}",
+      "example": "inventory_summary([{'name': 'Rope', 'category': 'Light', 'quantity': 3}, {'name': 'Pen', 'category': 'Camp', 'quantity': 2}, {'name': 'Lantern', 'category': 'Light', 'quantity': 1}], 'Light') -> {'items': 2, 'units': 4, 'names': ['Rope', 'Lantern']}\ninventory_summary([], 'Light') -> {'items': 0, 'units': 0, 'names': []}",
       "hints": [
         "Apply the category rule consistently to every part of the summary.",
         "Record count and unit count are different quantities.",
@@ -1016,29 +1056,29 @@
           "args": [
             [
               {
-                "name": "Cable",
-                "category": "Comms",
+                "name": "Rope",
+                "category": "Light",
                 "quantity": 3
               },
               {
                 "name": "Pen",
-                "category": "Desk",
+                "category": "Camp",
                 "quantity": 2
               },
               {
-                "name": "Radio",
-                "category": "Comms",
+                "name": "Lantern",
+                "category": "Light",
                 "quantity": 1
               }
             ],
-            "Comms"
+            "Light"
           ],
           "expected": {
             "items": 2,
             "units": 4,
             "names": [
-              "Cable",
-              "Radio"
+              "Rope",
+              "Lantern"
             ]
           },
           "public": true,
@@ -1051,7 +1091,7 @@
           "function": "inventory_summary",
           "args": [
             [],
-            "Comms"
+            "Light"
           ],
           "expected": {
             "items": 0,
@@ -1120,7 +1160,7 @@
         }
       ],
       "reference": {
-        "code": "def inventory_summary(records, category):\n    names = []\n    units = 0\n    for record in records:\n        if record[\"category\"] == category:\n            names.append(record[\"name\"])\n            units = units + record[\"quantity\"]\n    return {\"items\": len(names), \"units\": units, \"names\": names}\n\nprint(inventory_summary([{'name': 'Cable', 'category': 'Comms', 'quantity': 3}, {'name': 'Pen', 'category': 'Desk', 'quantity': 2}, {'name': 'Radio', 'category': 'Comms', 'quantity': 1}], 'Comms'))\n",
+        "code": "def inventory_summary(records, category):\n    names = []\n    units = 0\n    for record in records:\n        if record[\"category\"] == category:\n            names.append(record[\"name\"])\n            units = units + record[\"quantity\"]\n    return {\"items\": len(names), \"units\": units, \"names\": names}\n\nprint(inventory_summary([{'name': 'Rope', 'category': 'Light', 'quantity': 3}, {'name': 'Pen', 'category': 'Camp', 'quantity': 2}, {'name': 'Lantern', 'category': 'Light', 'quantity': 1}], 'Light'))\n",
         "notes": [
           "The summary has a clear data contract that a display or file-saving layer could consume.",
           "One loop preserves ordering and keeps names and quantities under the same filter. A filtered intermediate list is another valid design."

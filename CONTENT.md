@@ -10,9 +10,20 @@ discovery, save files, and a playable Pygame expedition.
 Open each mission with a short situation that explains what the behavior is for.
 Use a meaningful boundary or failure when it helps the concept click. Keep
 assignment behavior and exact interfaces visible, with implementation tips in
-the collapsed hints. When retheming an existing lesson, preserve the lesson ID,
-starter, function signatures, expected output, and grading cases so learners can
-resume their current drafts and keep their earned progress.
+the collapsed hints. Explain the operation in plain language, demonstrate it
+with a small example and observable output, then trace how the values changed.
+An example must leave meaningful work for the assignment. If renaming its
+variables would solve the assignment, reduce the example to the underlying
+operation or use a different calculation. Put implementation recipes in hints.
+
+Apply the expedition vocabulary to teaching snippets, starter calls, test
+inputs and labels, expected output, reference solutions, and the Grimoire.
+Do not add a story paragraph while leaving unrelated sample equipment below it.
+Keep stable lesson IDs, prerequisites, XP, and helper interfaces. Existing
+completions remain earned. If changing exact strings or other exercise
+contracts, increment the mission version and update fixtures together. Saved
+unfinished drafts remain available, but may need the revised names or wording
+from the current assignment before they pass again.
 
 ## Chapter badge artwork and lesson updates
 
