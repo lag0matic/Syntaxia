@@ -8,11 +8,13 @@ Use **Settings > Appearance** to choose a palette and set the lesson and editor 
 
 **Journey** shows illustrated chapter badges, XP, completed projects, recent lessons, and the next lesson. It uses your existing course progress.
 
-**Settings > Lessons** checks the public GitHub repository for course updates. Syntaxia checks automatically once per local calendar day while open and asks before installing. Lesson updates preserve saved progress, drafts, and tutor settings.\n\nOlder operational notes follow; the Rust/Tauri startup description above supersedes their desktop implementation details.
+**Settings > Lessons** checks the public GitHub repository for course updates. Syntaxia checks automatically once per local calendar day while open and asks before installing. Lesson updates preserve saved progress, drafts, and tutor settings.
+
+Older operational notes follow; the Rust/Tauri startup description above supersedes their desktop implementation details.
 
 # Syntaxia
 
-A personal Python classroom for David. Two chapters are available: the seven-mission console review and a 16-mission Functions and returned values chapter. Completing the demo unlocks the first functions lesson. Refresh after a content update, then use Next mission on the demo's final lesson or select the new chapter in the sidebar.
+A desktop Python classroom built around an archive expedition. The current course has 89 missions across 10 chapter groups, including an optional beginner orientation. See AGENTS.md for the project map and CONTENT.md for lesson authoring rules.
 
 ## Start learning
 
